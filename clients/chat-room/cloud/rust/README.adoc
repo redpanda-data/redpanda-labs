@@ -14,7 +14,7 @@ ifndef::env-site[]
 :imagesdir: ../../../docs/modules/clients/images/
 endif::[]
 
-Create a basic chat room application with Redpanda Cloud and Kafka clients developed with https://github.com/twmb/fede1024/rust-rdkafka[rust-rdkafka^].
+Create a basic chat room application with Redpanda Cloud and Kafka clients developed with https://github.com/fede1024/rust-rdkafka[rust-rdkafka^].
 
 This example shows you how to:
 
@@ -42,7 +42,7 @@ Redpanda offers several features that make it ideal for building a fast, scalabl
 
 - Download and install Rust from https://rust-lang.org/tools/install[rust-lang.org^].
 
-- Complete the link:https://docs.redpanda.com/current/get-started/quick-start-cloud/[Redpanda Cloud Quickstart] before continuing. This example expands on the quickstart.
+- Complete the link:https://docs.redpanda.com/cloud-data-platform/get-started/cluster-types/create-dedicated-cloud-cluster/[Redpanda Cloud Dedicated quickstart] before continuing. This example expands on the quickstart.
 
 NOTE: Redpanda Cloud uses TLS certificates signed by https://letsencrypt.org/[Let's Encrypt^]. Most programming languages will load their root certificate authority (CA), `ISRG Root X1`, by default so you shouldn't need to provide a custom CA certificate.
 
@@ -137,6 +137,5 @@ This is a basic example of a chat room application. You can improve this applica
 For additional resources to help you build stream processing
 applications that can aggregate, join, and filter your data streams, see:
 
-* https://university.redpanda.com/[Redpanda University^]
 * https://redpanda.com/blog[Redpanda Blog^]
 * https://redpanda.com/resources[Resources^]

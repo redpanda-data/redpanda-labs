@@ -40,7 +40,7 @@ Redpanda offers several features that make it ideal for building a fast, scalabl
 
 == Prerequisites
 
-- Complete the link:https://docs.redpanda.com/current/get-started/quick-start-cloud/[Redpanda Cloud Quickstart] before continuing. This example expands on the quickstart.
+- Complete the link:https://docs.redpanda.com/cloud-data-platform/get-started/cluster-types/create-dedicated-cloud-cluster/[Redpanda Cloud Dedicated quickstart] before continuing. This example expands on the quickstart.
 
 - Install the following:
 +
@@ -191,6 +191,5 @@ This is a basic example of a chat room application. You can improve this applica
 For additional resources to help you build stream processing
 applications that can aggregate, join, and filter your data streams, see:
 
-* https://university.redpanda.com/[Redpanda University^]
 * https://redpanda.com/blog[Redpanda Blog^]
 * https://redpanda.com/resources[Resources^]
