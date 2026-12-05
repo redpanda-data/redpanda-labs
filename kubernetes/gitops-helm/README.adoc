@@ -3,7 +3,6 @@
 :page-categories: GitOps, Deployment
 :description: Use Flux to deploy the Redpanda Helm chart on a local Kubernetes cluster.
 :page-layout: lab
-:page-interactive-example: https://play.instruqt.com/redpanda/invite/l2huksol8qhv
 
 GitOps is a modern approach to managing and automating the deployment and provisioning process using Git as the single source of truth. It involves storing configuration files and deployment scripts in a Git repository, and then using automation tools to continuously monitor the repository for changes.
 
