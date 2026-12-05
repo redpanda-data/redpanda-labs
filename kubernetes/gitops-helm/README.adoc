@@ -137,7 +137,3 @@ To delete the Kubernetes cluster as well as all the Docker resources that kind c
 ----
 kind delete cluster
 ----
-
-== Suggested reading
-
-See the {page-interactive-example}[interactive examples] for setting up GitOps with the Redpanda Operator.
