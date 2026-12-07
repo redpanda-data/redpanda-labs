@@ -43,14 +43,14 @@ You'll set up the necessary permissions, scopes, and claims to ensure proper aut
 In this section, you'll register a new application in Entra ID that Redpanda will use to authenticate.
 
 . Sign in to https://portal.azure.com[Azure Portal^].
-. Navigate to *Azure Active Directory* > *App registrations* > *New registration*.
+. Navigate to *Microsoft Entra ID* > *App registrations* > *New registration*.
 . Configure:
 ** *Name*: `RedpandaUnifiedIdentity`
 ** *Supported account types*: Choose *Accounts in this organizational directory only*
 ** *Redirect URI*: `http://localhost:8080/auth/callbacks/oidc`
 . Click *Register*.
 
-See also: https://learn.microsoft.com/en-us/azure/active-directory/develop/quickstart-register-app[Register an application^].
+See also: https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app[Register an application^].
 
 === Set access token version to v2
 
@@ -87,7 +87,7 @@ Scopes are required to explicitly request JWT access tokens.
 ** *Description*: `Allows Redpanda to request v2 access tokens`
 . Click *Add scope*.
 
-See also: https://learn.microsoft.com/en-us/azure/active-directory/develop/quickstart-configure-app-expose-web-apis[Expose an API^].
+See also: https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-configure-app-expose-web-apis[Expose an API^].
 
 === Create a client secret
 
@@ -447,5 +447,5 @@ ifdef::env-site[]
 endif::[]
 * link:https://kafka.js.org/docs/configuration#oauthbearer-example[KafkaJS OIDC example^]
 * https://learn.microsoft.com/en-us/entra/identity-platform/optional-claims-reference[Microsoft: Optional claims reference^]
-* https://learn.microsoft.com/en-us/azure/active-directory/develop/quickstart-configure-app-expose-web-apis[Microsoft: Expose an API^]
+* https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-configure-app-expose-web-apis[Microsoft: Expose an API^]
 * https://auth0.com/docs/get-started/authentication-and-authorization-flow/client-credentials-flow[Auth0: Client Credentials Flow^]
