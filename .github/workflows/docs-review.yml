@@ -65,8 +65,6 @@ on:
     # is on in the config (off today), one from the docs team that says the PR
     # is ready for approval also lets the pipeline approve.
     types: [submitted]
-  repository_dispatch:
-    types: [slack-review-request]        # entry point for the Slack scan
 
 # Serialize all runs for a given PR. cancel-in-progress: false — a racing
 # event waits instead of cancelling a review mid-flight, then exits via the
@@ -76,7 +74,7 @@ on:
 # request). REQUIRED, not optional: this group is the
 # primary exactly-once guard (the gate's status claim is only the backstop).
 concurrency:
-  group: docs-review-${{ github.event.pull_request.number || github.event.client_payload.pr }}
+  group: docs-review-${{ github.event.pull_request.number }}
   cancel-in-progress: false
 
 # A called workflow can never elevate the caller's token, so the caller
@@ -93,22 +91,18 @@ permissions:
 
 jobs:
   review:
-    # A cheap early exit for the common case only. It is NOT the fork
-    # boundary: on repository_dispatch (the Slack scan's entry point) the
-    # event carries no pull_request, so the left side of the || is true and
-    # head.repo is never evaluated. The gate derives draft and fork status
-    # from the PR object itself, which is the check that actually holds for
-    # every event path (decision 8: fork PRs fall through to human review,
-    # because running Claude over untrusted head content is a
-    # prompt-injection and credential-exfil risk).
+    # A cheap early exit for drafts and fork PRs. The gate also derives draft
+    # and fork status from the PR object itself (decision 8: fork PRs fall
+    # through to human review, because running Claude over untrusted head
+    # content is a prompt-injection and credential-exfil risk).
     if: >-
       github.event.pull_request.draft != true &&
-      (github.event_name == 'repository_dispatch' || github.event.pull_request.head.repo.full_name == github.repository)
+      github.event.pull_request.head.repo.full_name == github.repository
     # PIN-ME(rollout): replace <SHA> with the commit of the hosting PR in
     # docs-extensions-and-macros. Never @main, never @v1 (no tags exist).
     uses: redpanda-data/docs-extensions-and-macros/.github/workflows/docs-pr-review-reusable.yml@56964c265add4efda545d013772ffde217e8da78 # d-e-m#495 merge
     with:
-      pr_number: ${{ github.event.pull_request.number || github.event.client_payload.pr }}
+      pr_number: ${{ github.event.pull_request.number }}
       # PIN-ME(rollout): the docs-team-standards commit whose skills review
       # this repo. REQUIRED — the reusable workflow has no usable default and
       # holds every PR pending until a full 40-hex SHA is passed. Bump it
