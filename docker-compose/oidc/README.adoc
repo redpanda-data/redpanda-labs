@@ -43,14 +43,14 @@ You'll set up the necessary permissions, scopes, and claims to ensure proper aut
 In this section, you'll register a new application in Entra ID that Redpanda will use to authenticate.
 
 . Sign in to https://portal.azure.com[Azure Portal^].
-. Navigate to *Azure Active Directory* > *App registrations* > *New registration*.
+. Navigate to *Microsoft Entra ID* > *App registrations* > *New registration*.
 . Configure:
 ** *Name*: `RedpandaUnifiedIdentity`
 ** *Supported account types*: Choose *Accounts in this organizational directory only*
 ** *Redirect URI*: `http://localhost:8080/auth/callbacks/oidc`
 . Click *Register*.
 
-See also: https://learn.microsoft.com/en-us/azure/active-directory/develop/quickstart-register-app[Register an application^].
+See also: https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app[Register an application^].
 
 === Set access token version to v2
 
@@ -61,12 +61,16 @@ By default, OAuth 2.0 allows for opaque tokens, which Redpanda does not support.
 In Azure Entra ID, you must configure the application to issue v2.0 **JWT access tokens**:
 
 . In the App Registration page, go to *Manage* > *Manifest*.
-. Set `accessTokenAcceptedVersion` to `2`:
+. In the `api` attribute, set `requestedAccessTokenVersion` to `2`:
 +
 [,json]
 ----
-"accessTokenAcceptedVersion": 2
+"api": {
+  "requestedAccessTokenVersion": 2
+}
 ----
++
+Keep the other properties in the `api` attribute as they are.
 . Click *Save*.
 
 TIP: Azure Entra ID does not include claims like `email` in access tokens by default. You can add them by going to *Token Configuration* > *+ Add optional claim*, then selecting *email* for *Access token* type.
@@ -83,7 +87,7 @@ Scopes are required to explicitly request JWT access tokens.
 ** *Description*: `Allows Redpanda to request v2 access tokens`
 . Click *Add scope*.
 
-See also: https://learn.microsoft.com/en-us/azure/active-directory/develop/quickstart-configure-app-expose-web-apis[Expose an API^].
+See also: https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-configure-app-expose-web-apis[Expose an API^].
 
 === Create a client secret
 
@@ -133,7 +137,7 @@ curl -X POST "https://login.microsoftonline.com/<tenant-id>/oauth2/v2.0/token" \
 
 === Application registration final checklist
 
-* [x] `accessTokenAcceptedVersion` set to `2`
+* [x] `api.requestedAccessTokenVersion` set to `2`
 * [x] Custom scope `entraid.v2-access-tokens` created
 
 == Run the lab
@@ -443,5 +447,5 @@ ifdef::env-site[]
 endif::[]
 * link:https://kafka.js.org/docs/configuration#oauthbearer-example[KafkaJS OIDC example^]
 * https://learn.microsoft.com/en-us/entra/identity-platform/optional-claims-reference[Microsoft: Optional claims reference^]
-* https://learn.microsoft.com/en-us/azure/active-directory/develop/quickstart-configure-app-expose-web-apis[Microsoft: Expose an API^]
+* https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-configure-app-expose-web-apis[Microsoft: Expose an API^]
 * https://auth0.com/docs/get-started/authentication-and-authorization-flow/client-credentials-flow[Auth0: Client Credentials Flow^]
