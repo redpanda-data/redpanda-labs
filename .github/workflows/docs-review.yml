@@ -100,14 +100,14 @@ jobs:
       github.event.pull_request.head.repo.full_name == github.repository
     # PIN-ME(rollout): replace <SHA> with the commit of the hosting PR in
     # docs-extensions-and-macros. Never @main, never @v1 (no tags exist).
-    uses: redpanda-data/docs-extensions-and-macros/.github/workflows/docs-pr-review-reusable.yml@56964c265add4efda545d013772ffde217e8da78 # d-e-m#495 merge
+    uses: redpanda-data/docs-extensions-and-macros/.github/workflows/docs-pr-review-reusable.yml@877e2795f64c23a38489ad56cadfcc4c2ac3eea9 # d-e-m#600 merge (claude-skill at #587)
     with:
       pr_number: ${{ github.event.pull_request.number }}
       # PIN-ME(rollout): the docs-team-standards commit whose skills review
       # this repo. REQUIRED — the reusable workflow has no usable default and
       # holds every PR pending until a full 40-hex SHA is passed. Bump it
       # deliberately; it is the rollback unit for review behaviour.
-      plugin_ref: 6d0553e668aabe1f6bf2c7807aaca320607d492a # docs-team-standards main, includes #2998 + #3031
+      plugin_ref: 11dce215ddcbed52d7f761cb56850e4ed8ce8223 # docs-team-standards main, includes #3062-#3065
 
       # ── PER-REPO ─────────────────────────────────────────────────────
       # Nothing by default. Scope, exemptions and approval are in
