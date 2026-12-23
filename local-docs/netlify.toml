@@ -1,0 +1,6 @@
+# Netlify builds a pull request preview for free, and charges credits for every
+# build of main. Nothing reads this site's main build (docs.redpanda.com is built by docs-site from this repository's branches),
+# so skip it. Exit 0 from the ignore command cancels the build; pull request
+# previews have another context and build as before.
+[build]
+  ignore = '[ "$CONTEXT" = "production" ]'
