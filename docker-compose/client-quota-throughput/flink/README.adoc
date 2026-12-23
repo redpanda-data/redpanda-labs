@@ -1,0 +1,137 @@
+= Client quota throughput: Apache Flink
+:page-layout: lab
+:env-docker: true
+:page-categories: Management, Monitoring
+:description: See how a consumer_byte_rate quota translates into observed throughput with Apache Flink, and why consumer-group tooling can't verify it.
+
+ifdef::env-github[]
+In this lab, you apply a client quota to an Apache Flink job and observe the throughput it produces. It uses the same mechanism as the link:../simple-client/README.adoc[Simple client] variant.
+
+See the link:../README.adoc[Client quota throughput overview] for the general formula and mechanism.
+endif::[]
+ifndef::env-github[]
+In this lab, you apply a client quota to an Apache Flink job and observe the throughput it produces. It uses the same mechanism as the xref:labs:docker-compose:client-quota-throughput-simple-client.adoc[Simple client] variant.
+
+See the xref:labs:docker-compose:client-quota-throughput.adoc[Client quota throughput overview] for the general formula and mechanism.
+endif::[]
+
+== Prerequisites
+
+* https://docs.docker.com/compose/install/[Docker and Docker Compose]
+* Redpanda v26.2.1 or later
+* A few GB of free memory for the Flink JobManager and TaskManager containers on top of Redpanda
+
+== Limitations
+
+* Flink's `KafkaSource` never joins a classic Kafka consumer group. It does its own internal partition assignment and never sends `JoinGroup`/`SyncGroup`. As a result, `rpk group describe` and the Redpanda Console consumer-group view report the group as `Dead`/`Empty` with 0 members, even while Flink is actively consuming. This is expected and not a bug. Instead, use `rpk cluster connections list`, which works from live connections rather than group membership.
+* `KafkaSource` never honors a plain `properties.client.id` in the connector versions checked for this lab. Those versions are `flink-connector-kafka` v3.1.0, v3.4.0, `main`, and the v3.2.0-1.19 pinned here. `KafkaPartitionSplitReader` builds `client.id` from `client.id.prefix + "-" + subtaskId`. If you never set `client.id.prefix`, it silently defaults to `group.id`. This lab sets `properties.client.id.prefix` explicitly rather than relying on that fallback.
+* A `client-id-prefix` quota is one shared bucket across every subtask matching that prefix, not one bucket for each subtask.
+
+== Run the lab
+
+. Clone this repository:
++
+[,bash]
+----
+git clone https://github.com/redpanda-data/redpanda-labs.git
+----
+
+. Change into the `docker-compose/client-quota-throughput/flink/` directory:
++
+[,bash]
+----
+cd redpanda-labs/docker-compose/client-quota-throughput/flink
+----
+
+. Start the stack. On the first run, this builds the Flink image with the Kafka SQL connector.
++
+[,bash]
+----
+cp .env.example .env
+docker compose up -d
+----
+
+. Create the topic and seed a backlog:
++
+[,bash]
+----
+docker compose exec redpanda-0 rpk topic create quota-demo -p 3
+docker compose exec python-client python3 /scripts/client.py produce \
+  --topic quota-demo --num-records 1000000 --record-size-bytes 1700 --client-id seeder
+----
+
+. Before you submit the job, apply the quota as a prefix match on the same prefix that the SQL job uses:
++
+[,bash]
+----
+docker compose exec redpanda-0 rpk cluster quotas alter \
+  --add consumer_byte_rate=10000 --name client-id-prefix=flink-quota-demo
+----
+
+. Submit the job. It runs with `parallelism.default = 3`, one subtask for each of the topic's three partitions.
++
+[,bash]
+----
+docker compose run --rm sql-client /opt/flink/bin/sql-client.sh embedded -f /etc/sql/run-client-id-prefix.sql
+----
+
+. Confirm that `rpk group describe` can't see the Flink consumers:
++
+[,bash]
+----
+docker compose exec redpanda-0 rpk group describe flink-quota-demo
+----
++
+The output shows `STATE: Dead` and `MEMBERS: 0`, even though the job is actively consuming.
+
+. List the live connections instead:
++
+[,bash]
+----
+docker compose exec redpanda-0 rpk cluster connections list \
+  | grep flink-quota-demo
+----
++
+The output shows three distinct, live connections, one for each subtask (`flink-quota-demo-0`, `-1`,
+`-2`), each with a nonzero `FETCH-TPUT/SEC`.
+
+This exact setup has three subtasks, default fetch settings, and records of 1.7 KB.
+On it, a 10,000 B/s prefix quota produced a stable throttled rate of about 68 to 75 KB/s for each subtask.
+That's roughly 200,000 to 225,000 B/s in aggregate across two trials, 20 to 22 times the nominal value.
+
+== Try different values
+
+. Change the quota. The new value applies to the same shared bucket.
++
+[,bash]
+----
+docker compose exec redpanda-0 rpk cluster quotas alter \
+  --add consumer_byte_rate=2000000 --name client-id-prefix=flink-quota-demo
+----
++
+At 2,000,000 B/s (well above the floor-regime breakpoint), aggregate throughput climbed toward the
+configured value as the backlog caught up. This is the expected behavior, the same as in the simple-client variant.
+
+. Predict the throughput with the lab's calibrated constant for this setup:
++
+[,bash]
+----
+python3 scripts/expected_throughput.py --quota-bytes-per-sec 2000000 --record-size-bytes 1700 \
+  --slip-through-bytes 6440490
+----
+
+== Clean up
+
+[,bash]
+----
+docker compose down -v
+----
+
+== Suggested reading
+
+ifdef::env-github[]
+* https://docs.redpanda.com/current/manage/cluster-maintenance/about-throughput-quotas/[About Client Throughput Quotas]
+endif::[]
+ifndef::env-github[]
+* xref:streaming:manage:cluster-maintenance/about-throughput-quotas.adoc[]
+endif::[]
