@@ -112,13 +112,13 @@ jobs:
           bun run test-transforms
 
       - name: Test envoy shadowing
-        if: needs.setup.outputs.envoy-shadowing == 'true'
+        if: ${{ !cancelled() && needs.setup.outputs.envoy-shadowing == 'true' }}
         run: bun run test-envoy-shadowing
       - name: Test redpanda migrator
-        if: needs.setup.outputs.redpanda-migrator == 'true'
+        if: ${{ !cancelled() && needs.setup.outputs.redpanda-migrator == 'true' }}
         run: bun run test-migrator
       - name: Test confluent schema registry shadowing
-        if: needs.setup.outputs.confluent-schema-registry-shadowing == 'true'
+        if: ${{ !cancelled() && needs.setup.outputs.confluent-schema-registry-shadowing == 'true' }}
         run: bun run test-confluent-schema-registry-shadowing
 
       - name: Upload debug artifacts

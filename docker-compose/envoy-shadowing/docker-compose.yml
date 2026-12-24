@@ -110,7 +110,7 @@ services:
   python-client:
     image: python:3.11-slim
     container_name: python-client
-    command: ["/bin/bash", "-c", "pip install kafka-python && tail -f /dev/null"]
+    command: ["/bin/bash", "-c", "pip install kafka-python==2.3.3 && tail -f /dev/null"]
     volumes:
       - ./scripts:/scripts
     networks:
