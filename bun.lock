@@ -31,7 +31,6 @@
     "jsonpath-plus": "^11.3.0",
     "node-html-parser": "^9.0.22",
     "send": "^0.19.2",
-    "tar": "^7.5.24",
   },
   "packages": {
     "@algolia/cache-browser-local-storage": ["@algolia/cache-browser-local-storage@4.27.0", "", { "dependencies": { "@algolia/cache-common": "4.27.0" } }, "sha512-YGog2s57sO20lvpa+hv5XLAAmiTI1kHsCMRtPVfiaOdIQnvRla21lfH08onqEbZihOPVI8GULwt79zQB2ymKzg=="],
