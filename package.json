@@ -29,15 +29,25 @@
     "open": "^11.0.4"
   },
   "overrides": {
-    "gulp": "^5.0.1",
-    "isomorphic-git": "1.45.14",
-    "js-yaml": "^4.3.2",
-    "jsonpath-plus": "^11.3.0",
-    "node-html-parser": "^9.0.22",
-    "send": "^0.19.2",
+    "@antora/content-aggregator": {
+      "js-yaml": "^4.3.2"
+    },
+    "@antora/playbook-builder": {
+      "js-yaml": "^4.3.2"
+    },
+    "@antora/ui-loader": {
+      "js-yaml": "^4.3.2"
+    },
     "@redpanda-data/docs-extensions-and-macros": {
       "glob": "^14.0.9"
-    }
+    },
+    "gulp": "^5.0.1",
+    "gulp-connect": {
+      "send": "^0.19.2"
+    },
+    "isomorphic-git": "1.45.14",
+    "jsonpath-plus": "^11.3.0",
+    "node-html-parser": "^9.0.22"
   },
   "packageManager": "bun@1.5.0"
 }
