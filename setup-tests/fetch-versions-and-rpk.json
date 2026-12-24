@@ -6,7 +6,7 @@
       "steps": [
         {
           "action": "runShell",
-          "command": "npm install"
+          "command": "bun install"
         },
         {
           "action": "runShell",
@@ -24,15 +24,11 @@
         },
         {
           "action": "runShell",
-          "command": "npx doc-tools get-redpanda-version --from-antora",
+          "command": "curl -s 'https://hub.docker.com/v2/repositories/redpandadata/redpanda/tags?page_size=100' | jq -r '[.results[].name | select(test(\"^v[0-9.]+$\"))] | sort_by(ltrimstr(\"v\") | split(\".\") | map(tonumber)) | \"REDPANDA_VERSION=\" + last'",
           "setVariables": [
             {
               "name": "REDPANDA_VERSION",
               "regex": "(?<=REDPANDA_VERSION=)(.*)"
-            },
-            {
-              "name": "REDPANDA_DOCKER_REPO",
-              "regex": "(?<=REDPANDA_DOCKER_REPO=)(.*)"
             }
           ]
         },

@@ -1,0 +1,647 @@
+# Snyk (https://snyk.io) policy file, patches or ignores known vulnerabilities.
+version: v1.25.1
+# Paths have no versions on purpose: a versioned path stops matching after any bump.
+ignore:
+  SNYK-JS-ADMZIP-21707815:
+    - 'doc-detective > adm-zip':
+        reason: >-
+          Test tooling only. doc-detective uses it in its Heretto integration
+          and its agent installer, and this repository uses neither. No fixed
+          release exists.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-24T00:00:00.000Z
+  SNYK-JS-ADMZIP-23787353:
+    - 'doc-detective > adm-zip':
+        reason: >-
+          Test tooling only. doc-detective uses it in its Heretto integration
+          and its agent installer, and this repository uses neither. No fixed
+          release exists.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-24T00:00:00.000Z
+  SNYK-JS-AXIOS-24427179:
+    - 'doc-detective > axios':
+        reason: >-
+          Test tooling only. doc-detective uses it for requests to URLs that
+          this repository's own test specs name. It is never part of the
+          published site. No fixed release exists.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-24T00:00:00.000Z
+  SNYK-JS-CSSWHAT-24019606:
+    - '@redpanda-data/docs-extensions-and-macros > cheerio > cheerio-select > css-select > css-what':
+        reason: >-
+          Not used by the site build. docs-extensions-and-macros loads cheerio
+          only in its check-rendered-html command, which this repository does
+          not run. cheerio 1.2.0 is the latest release and needs this major
+          version.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-24T00:00:00.000Z
+    - '@redpanda-data/docs-extensions-and-macros > cheerio > cheerio-select > css-what':
+        reason: >-
+          Not used by the site build. docs-extensions-and-macros loads cheerio
+          only in its check-rendered-html command, which this repository does
+          not run. cheerio 1.2.0 is the latest release and needs this major
+          version.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-24T00:00:00.000Z
+  SNYK-JS-CSSWHAT-24019615:
+    - '@redpanda-data/docs-extensions-and-macros > cheerio > cheerio-select > css-select > css-what':
+        reason: >-
+          Not used by the site build. docs-extensions-and-macros loads cheerio
+          only in its check-rendered-html command, which this repository does
+          not run. cheerio 1.2.0 is the latest release and needs this major
+          version.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-24T00:00:00.000Z
+    - '@redpanda-data/docs-extensions-and-macros > cheerio > cheerio-select > css-what':
+        reason: >-
+          Not used by the site build. docs-extensions-and-macros loads cheerio
+          only in its check-rendered-html command, which this repository does
+          not run. cheerio 1.2.0 is the latest release and needs this major
+          version.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-24T00:00:00.000Z
+  SNYK-JS-CSSWHAT-24019618:
+    - '@redpanda-data/docs-extensions-and-macros > cheerio > cheerio-select > css-select > css-what':
+        reason: >-
+          Not used by the site build. docs-extensions-and-macros loads cheerio
+          only in its check-rendered-html command, which this repository does
+          not run. cheerio 1.2.0 is the latest release and needs this major
+          version.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-24T00:00:00.000Z
+    - '@redpanda-data/docs-extensions-and-macros > cheerio > cheerio-select > css-what':
+        reason: >-
+          Not used by the site build. docs-extensions-and-macros loads cheerio
+          only in its check-rendered-html command, which this repository does
+          not run. cheerio 1.2.0 is the latest release and needs this major
+          version.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-24T00:00:00.000Z
+  SNYK-JS-DOMUTILS-23745866:
+    - '@redpanda-data/docs-extensions-and-macros > cheerio > cheerio-select > css-select > domutils':
+        reason: >-
+          Not used by the site build. docs-extensions-and-macros loads cheerio
+          only in its check-rendered-html command, which this repository does
+          not run. cheerio 1.2.0 is the latest release and needs this major
+          version.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-24T00:00:00.000Z
+    - '@redpanda-data/docs-extensions-and-macros > cheerio > cheerio-select > domutils':
+        reason: >-
+          Not used by the site build. docs-extensions-and-macros loads cheerio
+          only in its check-rendered-html command, which this repository does
+          not run. cheerio 1.2.0 is the latest release and needs this major
+          version.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-24T00:00:00.000Z
+    - '@redpanda-data/docs-extensions-and-macros > cheerio > domutils':
+        reason: >-
+          Not used by the site build. docs-extensions-and-macros loads cheerio
+          only in its check-rendered-html command, which this repository does
+          not run. cheerio 1.2.0 is the latest release and needs this major
+          version.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-24T00:00:00.000Z
+    - '@redpanda-data/docs-extensions-and-macros > cheerio > htmlparser2 > domutils':
+        reason: >-
+          Not used by the site build. docs-extensions-and-macros loads cheerio
+          only in its check-rendered-html command, which this repository does
+          not run. cheerio 1.2.0 is the latest release and needs this major
+          version.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-24T00:00:00.000Z
+  SNYK-JS-DOMUTILS-23745867:
+    - '@redpanda-data/docs-extensions-and-macros > cheerio > cheerio-select > css-select > domutils':
+        reason: >-
+          Not used by the site build. docs-extensions-and-macros loads cheerio
+          only in its check-rendered-html command, which this repository does
+          not run. cheerio 1.2.0 is the latest release and needs this major
+          version.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-24T00:00:00.000Z
+    - '@redpanda-data/docs-extensions-and-macros > cheerio > cheerio-select > domutils':
+        reason: >-
+          Not used by the site build. docs-extensions-and-macros loads cheerio
+          only in its check-rendered-html command, which this repository does
+          not run. cheerio 1.2.0 is the latest release and needs this major
+          version.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-24T00:00:00.000Z
+    - '@redpanda-data/docs-extensions-and-macros > cheerio > domutils':
+        reason: >-
+          Not used by the site build. docs-extensions-and-macros loads cheerio
+          only in its check-rendered-html command, which this repository does
+          not run. cheerio 1.2.0 is the latest release and needs this major
+          version.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-24T00:00:00.000Z
+    - '@redpanda-data/docs-extensions-and-macros > cheerio > htmlparser2 > domutils':
+        reason: >-
+          Not used by the site build. docs-extensions-and-macros loads cheerio
+          only in its check-rendered-html command, which this repository does
+          not run. cheerio 1.2.0 is the latest release and needs this major
+          version.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-24T00:00:00.000Z
+  SNYK-JS-DOMUTILS-23745869:
+    - '@redpanda-data/docs-extensions-and-macros > cheerio > cheerio-select > css-select > domutils':
+        reason: >-
+          Not used by the site build. docs-extensions-and-macros loads cheerio
+          only in its check-rendered-html command, which this repository does
+          not run. cheerio 1.2.0 is the latest release and needs this major
+          version.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-24T00:00:00.000Z
+    - '@redpanda-data/docs-extensions-and-macros > cheerio > cheerio-select > domutils':
+        reason: >-
+          Not used by the site build. docs-extensions-and-macros loads cheerio
+          only in its check-rendered-html command, which this repository does
+          not run. cheerio 1.2.0 is the latest release and needs this major
+          version.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-24T00:00:00.000Z
+    - '@redpanda-data/docs-extensions-and-macros > cheerio > domutils':
+        reason: >-
+          Not used by the site build. docs-extensions-and-macros loads cheerio
+          only in its check-rendered-html command, which this repository does
+          not run. cheerio 1.2.0 is the latest release and needs this major
+          version.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-24T00:00:00.000Z
+    - '@redpanda-data/docs-extensions-and-macros > cheerio > htmlparser2 > domutils':
+        reason: >-
+          Not used by the site build. docs-extensions-and-macros loads cheerio
+          only in its check-rendered-html command, which this repository does
+          not run. cheerio 1.2.0 is the latest release and needs this major
+          version.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-24T00:00:00.000Z
+  SNYK-JS-DOMUTILS-23745872:
+    - '@redpanda-data/docs-extensions-and-macros > cheerio > cheerio-select > css-select > domutils':
+        reason: >-
+          Not used by the site build. docs-extensions-and-macros loads cheerio
+          only in its check-rendered-html command, which this repository does
+          not run. cheerio 1.2.0 is the latest release and needs this major
+          version.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-24T00:00:00.000Z
+    - '@redpanda-data/docs-extensions-and-macros > cheerio > cheerio-select > domutils':
+        reason: >-
+          Not used by the site build. docs-extensions-and-macros loads cheerio
+          only in its check-rendered-html command, which this repository does
+          not run. cheerio 1.2.0 is the latest release and needs this major
+          version.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-24T00:00:00.000Z
+    - '@redpanda-data/docs-extensions-and-macros > cheerio > domutils':
+        reason: >-
+          Not used by the site build. docs-extensions-and-macros loads cheerio
+          only in its check-rendered-html command, which this repository does
+          not run. cheerio 1.2.0 is the latest release and needs this major
+          version.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-24T00:00:00.000Z
+    - '@redpanda-data/docs-extensions-and-macros > cheerio > htmlparser2 > domutils':
+        reason: >-
+          Not used by the site build. docs-extensions-and-macros loads cheerio
+          only in its check-rendered-html command, which this repository does
+          not run. cheerio 1.2.0 is the latest release and needs this major
+          version.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-24T00:00:00.000Z
+  SNYK-JS-DOMUTILS-23745877:
+    - '@redpanda-data/docs-extensions-and-macros > cheerio > cheerio-select > css-select > domutils':
+        reason: >-
+          Not used by the site build. docs-extensions-and-macros loads cheerio
+          only in its check-rendered-html command, which this repository does
+          not run. cheerio 1.2.0 is the latest release and needs this major
+          version.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-24T00:00:00.000Z
+    - '@redpanda-data/docs-extensions-and-macros > cheerio > cheerio-select > domutils':
+        reason: >-
+          Not used by the site build. docs-extensions-and-macros loads cheerio
+          only in its check-rendered-html command, which this repository does
+          not run. cheerio 1.2.0 is the latest release and needs this major
+          version.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-24T00:00:00.000Z
+    - '@redpanda-data/docs-extensions-and-macros > cheerio > domutils':
+        reason: >-
+          Not used by the site build. docs-extensions-and-macros loads cheerio
+          only in its check-rendered-html command, which this repository does
+          not run. cheerio 1.2.0 is the latest release and needs this major
+          version.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-24T00:00:00.000Z
+    - '@redpanda-data/docs-extensions-and-macros > cheerio > htmlparser2 > domutils':
+        reason: >-
+          Not used by the site build. docs-extensions-and-macros loads cheerio
+          only in its check-rendered-html command, which this repository does
+          not run. cheerio 1.2.0 is the latest release and needs this major
+          version.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-24T00:00:00.000Z
+  SNYK-JS-DOMUTILS-23745880:
+    - '@redpanda-data/docs-extensions-and-macros > cheerio > cheerio-select > css-select > domutils':
+        reason: >-
+          Not used by the site build. docs-extensions-and-macros loads cheerio
+          only in its check-rendered-html command, which this repository does
+          not run. cheerio 1.2.0 is the latest release and needs this major
+          version.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-24T00:00:00.000Z
+    - '@redpanda-data/docs-extensions-and-macros > cheerio > cheerio-select > domutils':
+        reason: >-
+          Not used by the site build. docs-extensions-and-macros loads cheerio
+          only in its check-rendered-html command, which this repository does
+          not run. cheerio 1.2.0 is the latest release and needs this major
+          version.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-24T00:00:00.000Z
+    - '@redpanda-data/docs-extensions-and-macros > cheerio > domutils':
+        reason: >-
+          Not used by the site build. docs-extensions-and-macros loads cheerio
+          only in its check-rendered-html command, which this repository does
+          not run. cheerio 1.2.0 is the latest release and needs this major
+          version.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-24T00:00:00.000Z
+    - '@redpanda-data/docs-extensions-and-macros > cheerio > htmlparser2 > domutils':
+        reason: >-
+          Not used by the site build. docs-extensions-and-macros loads cheerio
+          only in its check-rendered-html command, which this repository does
+          not run. cheerio 1.2.0 is the latest release and needs this major
+          version.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-24T00:00:00.000Z
+  SNYK-JS-KOA-23786823:
+    - '@web/dev-server > @web/dev-server-core > koa':
+        reason: >-
+          Local preview only. @web/dev-server serves the built site for the
+          serve script and is never deployed. No fixed release exists for this
+          major version.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-24T00:00:00.000Z
+  SNYK-JS-NODEFETCH-23982455:
+    - '@redpanda-data/docs-extensions-and-macros > node-fetch':
+        reason: >-
+          Build-time only. docs-extensions-and-macros uses it to read public
+          Docker Hub tags from a fixed URL, with no credentials. No fixed
+          release exists.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-24T00:00:00.000Z
+  SNYK-JS-PARSE5-22742152:
+    - '@redpanda-data/docs-extensions-and-macros > cheerio > parse5':
+        reason: >-
+          Not used by the site build. docs-extensions-and-macros loads cheerio
+          only in its check-rendered-html command, which this repository does
+          not run. cheerio 1.2.0 is the latest release and needs this major
+          version.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-24T00:00:00.000Z
+    - '@redpanda-data/docs-extensions-and-macros > cheerio > parse5-htmlparser2-tree-adapter > parse5':
+        reason: >-
+          Not used by the site build. docs-extensions-and-macros loads cheerio
+          only in its check-rendered-html command, which this repository does
+          not run. cheerio 1.2.0 is the latest release and needs this major
+          version.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-24T00:00:00.000Z
+    - '@redpanda-data/docs-extensions-and-macros > cheerio > parse5-parser-stream > parse5':
+        reason: >-
+          Not used by the site build. docs-extensions-and-macros loads cheerio
+          only in its check-rendered-html command, which this repository does
+          not run. cheerio 1.2.0 is the latest release and needs this major
+          version.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-24T00:00:00.000Z
+  SNYK-JS-PICOMATCH-23050693:
+    - '*':
+        reason: >-
+          Build and test tools only. Glob patterns come from this repository's
+          config and match its own file names, which contain no line breaks.
+          No fixed release exists.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-24T00:00:00.000Z
+  SNYK-JS-TAR-23314539:
+    - '@redpanda-data/docs-extensions-and-macros > tar':
+        reason: >-
+          Not reachable with untrusted archives. docs-extensions-and-macros
+          uses tar only to list the files of the reference docs archive that
+          the connect repository attaches to its GitHub releases, downloaded
+          over HTTPS with a size cap. It never extracts to disk. tar 8 removes
+          the stream API that the current release calls, so the version stays
+          on 7. Remove these entries when a docs-extensions-and-macros release
+          supports tar 8.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-24T00:00:00.000Z
+  SNYK-JS-TAR-23314541:
+    - '@redpanda-data/docs-extensions-and-macros > tar':
+        reason: >-
+          Not reachable with untrusted archives. docs-extensions-and-macros
+          uses tar only to list the files of the reference docs archive that
+          the connect repository attaches to its GitHub releases, downloaded
+          over HTTPS with a size cap. It never extracts to disk. tar 8 removes
+          the stream API that the current release calls, so the version stays
+          on 7. Remove these entries when a docs-extensions-and-macros release
+          supports tar 8.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-24T00:00:00.000Z
+  SNYK-JS-TAR-23314544:
+    - '@redpanda-data/docs-extensions-and-macros > tar':
+        reason: >-
+          Not reachable with untrusted archives. docs-extensions-and-macros
+          uses tar only to list the files of the reference docs archive that
+          the connect repository attaches to its GitHub releases, downloaded
+          over HTTPS with a size cap. It never extracts to disk. tar 8 removes
+          the stream API that the current release calls, so the version stays
+          on 7. Remove these entries when a docs-extensions-and-macros release
+          supports tar 8.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-24T00:00:00.000Z
+  SNYK-JS-TAR-23314548:
+    - '@redpanda-data/docs-extensions-and-macros > tar':
+        reason: >-
+          Not reachable with untrusted archives. docs-extensions-and-macros
+          uses tar only to list the files of the reference docs archive that
+          the connect repository attaches to its GitHub releases, downloaded
+          over HTTPS with a size cap. It never extracts to disk. tar 8 removes
+          the stream API that the current release calls, so the version stays
+          on 7. Remove these entries when a docs-extensions-and-macros release
+          supports tar 8.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-24T00:00:00.000Z
+  SNYK-JS-TAR-23314552:
+    - '@redpanda-data/docs-extensions-and-macros > tar':
+        reason: >-
+          Not reachable with untrusted archives. docs-extensions-and-macros
+          uses tar only to list the files of the reference docs archive that
+          the connect repository attaches to its GitHub releases, downloaded
+          over HTTPS with a size cap. It never extracts to disk. tar 8 removes
+          the stream API that the current release calls, so the version stays
+          on 7. Remove these entries when a docs-extensions-and-macros release
+          supports tar 8.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-24T00:00:00.000Z
+  SNYK-JS-TAR-23314556:
+    - '@redpanda-data/docs-extensions-and-macros > tar':
+        reason: >-
+          Not reachable with untrusted archives. docs-extensions-and-macros
+          uses tar only to list the files of the reference docs archive that
+          the connect repository attaches to its GitHub releases, downloaded
+          over HTTPS with a size cap. It never extracts to disk. tar 8 removes
+          the stream API that the current release calls, so the version stays
+          on 7. Remove these entries when a docs-extensions-and-macros release
+          supports tar 8.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-24T00:00:00.000Z
+  SNYK-JS-TAR-23314559:
+    - '@redpanda-data/docs-extensions-and-macros > tar':
+        reason: >-
+          Not reachable with untrusted archives. docs-extensions-and-macros
+          uses tar only to list the files of the reference docs archive that
+          the connect repository attaches to its GitHub releases, downloaded
+          over HTTPS with a size cap. It never extracts to disk. tar 8 removes
+          the stream API that the current release calls, so the version stays
+          on 7. Remove these entries when a docs-extensions-and-macros release
+          supports tar 8.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-24T00:00:00.000Z
+  SNYK-JS-TAR-23314562:
+    - '@redpanda-data/docs-extensions-and-macros > tar':
+        reason: >-
+          Not reachable with untrusted archives. docs-extensions-and-macros
+          uses tar only to list the files of the reference docs archive that
+          the connect repository attaches to its GitHub releases, downloaded
+          over HTTPS with a size cap. It never extracts to disk. tar 8 removes
+          the stream API that the current release calls, so the version stays
+          on 7. Remove these entries when a docs-extensions-and-macros release
+          supports tar 8.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-24T00:00:00.000Z
+  SNYK-JS-TAR-23314566:
+    - '@redpanda-data/docs-extensions-and-macros > tar':
+        reason: >-
+          Not reachable with untrusted archives. docs-extensions-and-macros
+          uses tar only to list the files of the reference docs archive that
+          the connect repository attaches to its GitHub releases, downloaded
+          over HTTPS with a size cap. It never extracts to disk. tar 8 removes
+          the stream API that the current release calls, so the version stays
+          on 7. Remove these entries when a docs-extensions-and-macros release
+          supports tar 8.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-24T00:00:00.000Z
+  SNYK-JS-TAR-23314568:
+    - '@redpanda-data/docs-extensions-and-macros > tar':
+        reason: >-
+          Not reachable with untrusted archives. docs-extensions-and-macros
+          uses tar only to list the files of the reference docs archive that
+          the connect repository attaches to its GitHub releases, downloaded
+          over HTTPS with a size cap. It never extracts to disk. tar 8 removes
+          the stream API that the current release calls, so the version stays
+          on 7. Remove these entries when a docs-extensions-and-macros release
+          supports tar 8.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-24T00:00:00.000Z
+  SNYK-JS-TAR-23314571:
+    - '@redpanda-data/docs-extensions-and-macros > tar':
+        reason: >-
+          Not reachable with untrusted archives. docs-extensions-and-macros
+          uses tar only to list the files of the reference docs archive that
+          the connect repository attaches to its GitHub releases, downloaded
+          over HTTPS with a size cap. It never extracts to disk. tar 8 removes
+          the stream API that the current release calls, so the version stays
+          on 7. Remove these entries when a docs-extensions-and-macros release
+          supports tar 8.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-24T00:00:00.000Z
+  SNYK-JS-TAR-23314575:
+    - '@redpanda-data/docs-extensions-and-macros > tar':
+        reason: >-
+          Not reachable with untrusted archives. docs-extensions-and-macros
+          uses tar only to list the files of the reference docs archive that
+          the connect repository attaches to its GitHub releases, downloaded
+          over HTTPS with a size cap. It never extracts to disk. tar 8 removes
+          the stream API that the current release calls, so the version stays
+          on 7. Remove these entries when a docs-extensions-and-macros release
+          supports tar 8.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-24T00:00:00.000Z
+  SNYK-JS-TAR-23314577:
+    - '@redpanda-data/docs-extensions-and-macros > tar':
+        reason: >-
+          Not reachable with untrusted archives. docs-extensions-and-macros
+          uses tar only to list the files of the reference docs archive that
+          the connect repository attaches to its GitHub releases, downloaded
+          over HTTPS with a size cap. It never extracts to disk. tar 8 removes
+          the stream API that the current release calls, so the version stays
+          on 7. Remove these entries when a docs-extensions-and-macros release
+          supports tar 8.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-24T00:00:00.000Z
+  SNYK-JS-TAR-23314581:
+    - '@redpanda-data/docs-extensions-and-macros > tar':
+        reason: >-
+          Not reachable with untrusted archives. docs-extensions-and-macros
+          uses tar only to list the files of the reference docs archive that
+          the connect repository attaches to its GitHub releases, downloaded
+          over HTTPS with a size cap. It never extracts to disk. tar 8 removes
+          the stream API that the current release calls, so the version stays
+          on 7. Remove these entries when a docs-extensions-and-macros release
+          supports tar 8.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-24T00:00:00.000Z
+  SNYK-JS-TAR-23314582:
+    - '@redpanda-data/docs-extensions-and-macros > tar':
+        reason: >-
+          Not reachable with untrusted archives. docs-extensions-and-macros
+          uses tar only to list the files of the reference docs archive that
+          the connect repository attaches to its GitHub releases, downloaded
+          over HTTPS with a size cap. It never extracts to disk. tar 8 removes
+          the stream API that the current release calls, so the version stays
+          on 7. Remove these entries when a docs-extensions-and-macros release
+          supports tar 8.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-24T00:00:00.000Z
+  SNYK-JS-TAR-23314585:
+    - '@redpanda-data/docs-extensions-and-macros > tar':
+        reason: >-
+          Not reachable with untrusted archives. docs-extensions-and-macros
+          uses tar only to list the files of the reference docs archive that
+          the connect repository attaches to its GitHub releases, downloaded
+          over HTTPS with a size cap. It never extracts to disk. tar 8 removes
+          the stream API that the current release calls, so the version stays
+          on 7. Remove these entries when a docs-extensions-and-macros release
+          supports tar 8.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-24T00:00:00.000Z
+  SNYK-JS-TAR-23314589:
+    - '@redpanda-data/docs-extensions-and-macros > tar':
+        reason: >-
+          Not reachable with untrusted archives. docs-extensions-and-macros
+          uses tar only to list the files of the reference docs archive that
+          the connect repository attaches to its GitHub releases, downloaded
+          over HTTPS with a size cap. It never extracts to disk. tar 8 removes
+          the stream API that the current release calls, so the version stays
+          on 7. Remove these entries when a docs-extensions-and-macros release
+          supports tar 8.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-24T00:00:00.000Z
+  SNYK-JS-TAR-23314592:
+    - '@redpanda-data/docs-extensions-and-macros > tar':
+        reason: >-
+          Not reachable with untrusted archives. docs-extensions-and-macros
+          uses tar only to list the files of the reference docs archive that
+          the connect repository attaches to its GitHub releases, downloaded
+          over HTTPS with a size cap. It never extracts to disk. tar 8 removes
+          the stream API that the current release calls, so the version stays
+          on 7. Remove these entries when a docs-extensions-and-macros release
+          supports tar 8.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-24T00:00:00.000Z
+  SNYK-JS-TAR-23314595:
+    - '@redpanda-data/docs-extensions-and-macros > tar':
+        reason: >-
+          Not reachable with untrusted archives. docs-extensions-and-macros
+          uses tar only to list the files of the reference docs archive that
+          the connect repository attaches to its GitHub releases, downloaded
+          over HTTPS with a size cap. It never extracts to disk. tar 8 removes
+          the stream API that the current release calls, so the version stays
+          on 7. Remove these entries when a docs-extensions-and-macros release
+          supports tar 8.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-24T00:00:00.000Z
+  SNYK-JS-TAR-23314599:
+    - '@redpanda-data/docs-extensions-and-macros > tar':
+        reason: >-
+          Not reachable with untrusted archives. docs-extensions-and-macros
+          uses tar only to list the files of the reference docs archive that
+          the connect repository attaches to its GitHub releases, downloaded
+          over HTTPS with a size cap. It never extracts to disk. tar 8 removes
+          the stream API that the current release calls, so the version stays
+          on 7. Remove these entries when a docs-extensions-and-macros release
+          supports tar 8.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-24T00:00:00.000Z
+  SNYK-JS-TAR-23314602:
+    - '@redpanda-data/docs-extensions-and-macros > tar':
+        reason: >-
+          Not reachable with untrusted archives. docs-extensions-and-macros
+          uses tar only to list the files of the reference docs archive that
+          the connect repository attaches to its GitHub releases, downloaded
+          over HTTPS with a size cap. It never extracts to disk. tar 8 removes
+          the stream API that the current release calls, so the version stays
+          on 7. Remove these entries when a docs-extensions-and-macros release
+          supports tar 8.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-24T00:00:00.000Z
+  SNYK-JS-TAR-23314605:
+    - '@redpanda-data/docs-extensions-and-macros > tar':
+        reason: >-
+          Not reachable with untrusted archives. docs-extensions-and-macros
+          uses tar only to list the files of the reference docs archive that
+          the connect repository attaches to its GitHub releases, downloaded
+          over HTTPS with a size cap. It never extracts to disk. tar 8 removes
+          the stream API that the current release calls, so the version stays
+          on 7. Remove these entries when a docs-extensions-and-macros release
+          supports tar 8.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-24T00:00:00.000Z
+  SNYK-JS-TAR-23314608:
+    - '@redpanda-data/docs-extensions-and-macros > tar':
+        reason: >-
+          Not reachable with untrusted archives. docs-extensions-and-macros
+          uses tar only to list the files of the reference docs archive that
+          the connect repository attaches to its GitHub releases, downloaded
+          over HTTPS with a size cap. It never extracts to disk. tar 8 removes
+          the stream API that the current release calls, so the version stays
+          on 7. Remove these entries when a docs-extensions-and-macros release
+          supports tar 8.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-24T00:00:00.000Z
+  SNYK-JS-TAR-23314611:
+    - '@redpanda-data/docs-extensions-and-macros > tar':
+        reason: >-
+          Not reachable with untrusted archives. docs-extensions-and-macros
+          uses tar only to list the files of the reference docs archive that
+          the connect repository attaches to its GitHub releases, downloaded
+          over HTTPS with a size cap. It never extracts to disk. tar 8 removes
+          the stream API that the current release calls, so the version stays
+          on 7. Remove these entries when a docs-extensions-and-macros release
+          supports tar 8.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-24T00:00:00.000Z
+  SNYK-JS-TAR-23314614:
+    - '@redpanda-data/docs-extensions-and-macros > tar':
+        reason: >-
+          Not reachable with untrusted archives. docs-extensions-and-macros
+          uses tar only to list the files of the reference docs archive that
+          the connect repository attaches to its GitHub releases, downloaded
+          over HTTPS with a size cap. It never extracts to disk. tar 8 removes
+          the stream API that the current release calls, so the version stays
+          on 7. Remove these entries when a docs-extensions-and-macros release
+          supports tar 8.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-24T00:00:00.000Z
+  SNYK-JS-TAR-23314617:
+    - '@redpanda-data/docs-extensions-and-macros > tar':
+        reason: >-
+          Not reachable with untrusted archives. docs-extensions-and-macros
+          uses tar only to list the files of the reference docs archive that
+          the connect repository attaches to its GitHub releases, downloaded
+          over HTTPS with a size cap. It never extracts to disk. tar 8 removes
+          the stream API that the current release calls, so the version stays
+          on 7. Remove these entries when a docs-extensions-and-macros release
+          supports tar 8.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-24T00:00:00.000Z
+  SNYK-JS-XML2JS-23400633:
+    - '@redpanda-data/docs-extensions-and-macros > xml2js':
+        reason: >-
+          Build-time only. docs-extensions-and-macros rewrites the sitemap
+          that Antora generates from this site's own page URLs and does not
+          use the cdata option. No fixed release exists.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-24T00:00:00.000Z
+patch: {}

@@ -172,7 +172,7 @@ When suggesting new categories or modifications to existing ones, consider the f
 
 You should build and preview the docs on your local machine to see your changes before going live.
 
-. Make sure you have https://nodejs.org/en/download[Node.js] 16 or higher installed on your machine.
+. Make sure you have https://nodejs.org/en/download[Node.js] 22.12 or higher installed on your machine.
 +
 [,bash]
 ----
@@ -180,6 +180,15 @@ node --version
 ----
 +
 If this command fails, you don't have Node.js installed.
+
+. Make sure you have https://bun.sh/docs/installation[Bun^] installed on your machine.
++
+[,bash]
+----
+bun --version
+----
++
+If this command fails, you don't have Bun installed.
 
 . Set up GitHub authentication for Antora.
 +
@@ -197,14 +206,14 @@ If you don't use the GitHub CLI, https://github.com/settings/personal-access-tok
 +
 [,bash]
 ----
-npm install && npm update
+bun install
 ----
 
 . Build the site.
 +
 [,bash]
 ----
-npm run build
+bun run build
 ----
 +
 The `build` script generates the site HTML, CSS and JavaScript files. Now, you can serve them locally using a local web server.
@@ -213,7 +222,7 @@ The `build` script generates the site HTML, CSS and JavaScript files. Now, you c
 +
 [,bash]
 ----
-npm run serve
+bun run serve
 ----
 +
 The web server's host URL is printed to the console.
