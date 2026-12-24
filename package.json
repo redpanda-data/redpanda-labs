@@ -7,11 +7,11 @@
     "build": "antora --to-dir local-docs --fetch docs/local-antora-playbook.yml",
     "serve": "wds --node-resolve --open / --watch --root-dir local-docs --port 5002",
     "start": "cross-env-shell LIVERELOAD=true gulp",
-    "test-transforms": "cd setup-tests && doc-detective --no-auto-update --input ../data-transforms/go -l debug",
-    "test-oidc": "cd setup-tests && doc-detective --no-auto-update --input ../docker-compose/oidc -l debug",
-    "test-envoy-shadowing": "cd setup-tests && doc-detective --no-auto-update --input ../docker-compose/envoy-shadowing -l debug",
-    "test-migrator": "cd setup-tests && doc-detective --no-auto-update --input ../docker-compose/redpanda-migrator-demo/README.adoc -l debug",
-    "test-confluent-schema-registry-shadowing": "cd setup-tests && doc-detective --no-auto-update --input ../docker-compose/confluent-schema-registry-shadowing/README.adoc -l debug"
+    "test-transforms": "cd setup-tests && doc-detective --no-auto-update --exit-on-fail --input ../data-transforms/go -l debug",
+    "test-oidc": "cd setup-tests && doc-detective --no-auto-update --exit-on-fail --input ../docker-compose/oidc -l debug",
+    "test-envoy-shadowing": "cd setup-tests && doc-detective --no-auto-update --exit-on-fail --input ../docker-compose/envoy-shadowing -l debug",
+    "test-migrator": "cd setup-tests && doc-detective --no-auto-update --exit-on-fail --input ../docker-compose/redpanda-migrator-demo/README.adoc -l debug",
+    "test-confluent-schema-registry-shadowing": "cd setup-tests && doc-detective --no-auto-update --exit-on-fail --input ../docker-compose/confluent-schema-registry-shadowing/README.adoc -l debug"
   },
   "dependencies": {
     "@antora/cli": "3.1.15",
