@@ -137,7 +137,7 @@ Now, you can test that the data can be converted from JSON to Avro.
 ```bash
 curl http://api.open-notify.org/iss-now.json
 ```
-// (step {"action":"checkLink", "url": "http://api.open-notify.org/iss-now.json"})
+// (step {"action":"runShell", "command": "curl -sSf --retry 6 --retry-all-errors --max-time 10 --retry-max-time 60 http://api.open-notify.org/iss-now.json", "timeout": 90000, "output": "/iss_position/"})
 +
 Example output:
 +

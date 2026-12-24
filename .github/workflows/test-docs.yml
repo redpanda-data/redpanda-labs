@@ -111,15 +111,26 @@ jobs:
           # Run the tests for the data transforms
           bun run test-transforms
 
+      # A failed lab leaves its containers running, and the labs share ports and
+      # container names. Each suite removes them before it starts.
       - name: Test envoy shadowing
         if: ${{ !cancelled() && needs.setup.outputs.envoy-shadowing == 'true' }}
-        run: bun run test-envoy-shadowing
+        run: |
+          docker ps -aq | xargs -r docker rm -fv
+          docker network prune -f
+          bun run test-envoy-shadowing
       - name: Test redpanda migrator
         if: ${{ !cancelled() && needs.setup.outputs.redpanda-migrator == 'true' }}
-        run: bun run test-migrator
+        run: |
+          docker ps -aq | xargs -r docker rm -fv
+          docker network prune -f
+          bun run test-migrator
       - name: Test confluent schema registry shadowing
         if: ${{ !cancelled() && needs.setup.outputs.confluent-schema-registry-shadowing == 'true' }}
-        run: bun run test-confluent-schema-registry-shadowing
+        run: |
+          docker ps -aq | xargs -r docker rm -fv
+          docker network prune -f
+          bun run test-confluent-schema-registry-shadowing
 
       - name: Upload debug artifacts
         if: failure()
