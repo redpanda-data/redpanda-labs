@@ -331,7 +331,7 @@ ignore:
           uses tar only to list the files of the reference docs archive that
           the connect repository attaches to its GitHub releases, downloaded
           over HTTPS with a size cap. It never extracts to disk. tar 8 removes
-          the stream API that the current release calls, so the override stays
+          the stream API that the current release calls, so the version stays
           on 7. Remove these entries when a docs-extensions-and-macros release
           supports tar 8.
         expires: 2027-03-20T00:00:00.000Z
@@ -343,7 +343,7 @@ ignore:
           uses tar only to list the files of the reference docs archive that
           the connect repository attaches to its GitHub releases, downloaded
           over HTTPS with a size cap. It never extracts to disk. tar 8 removes
-          the stream API that the current release calls, so the override stays
+          the stream API that the current release calls, so the version stays
           on 7. Remove these entries when a docs-extensions-and-macros release
           supports tar 8.
         expires: 2027-03-20T00:00:00.000Z
@@ -355,7 +355,7 @@ ignore:
           uses tar only to list the files of the reference docs archive that
           the connect repository attaches to its GitHub releases, downloaded
           over HTTPS with a size cap. It never extracts to disk. tar 8 removes
-          the stream API that the current release calls, so the override stays
+          the stream API that the current release calls, so the version stays
           on 7. Remove these entries when a docs-extensions-and-macros release
           supports tar 8.
         expires: 2027-03-20T00:00:00.000Z
@@ -367,7 +367,7 @@ ignore:
           uses tar only to list the files of the reference docs archive that
           the connect repository attaches to its GitHub releases, downloaded
           over HTTPS with a size cap. It never extracts to disk. tar 8 removes
-          the stream API that the current release calls, so the override stays
+          the stream API that the current release calls, so the version stays
           on 7. Remove these entries when a docs-extensions-and-macros release
           supports tar 8.
         expires: 2027-03-20T00:00:00.000Z
@@ -379,7 +379,7 @@ ignore:
           uses tar only to list the files of the reference docs archive that
           the connect repository attaches to its GitHub releases, downloaded
           over HTTPS with a size cap. It never extracts to disk. tar 8 removes
-          the stream API that the current release calls, so the override stays
+          the stream API that the current release calls, so the version stays
           on 7. Remove these entries when a docs-extensions-and-macros release
           supports tar 8.
         expires: 2027-03-20T00:00:00.000Z
@@ -391,7 +391,7 @@ ignore:
           uses tar only to list the files of the reference docs archive that
           the connect repository attaches to its GitHub releases, downloaded
           over HTTPS with a size cap. It never extracts to disk. tar 8 removes
-          the stream API that the current release calls, so the override stays
+          the stream API that the current release calls, so the version stays
           on 7. Remove these entries when a docs-extensions-and-macros release
           supports tar 8.
         expires: 2027-03-20T00:00:00.000Z
@@ -403,7 +403,7 @@ ignore:
           uses tar only to list the files of the reference docs archive that
           the connect repository attaches to its GitHub releases, downloaded
           over HTTPS with a size cap. It never extracts to disk. tar 8 removes
-          the stream API that the current release calls, so the override stays
+          the stream API that the current release calls, so the version stays
           on 7. Remove these entries when a docs-extensions-and-macros release
           supports tar 8.
         expires: 2027-03-20T00:00:00.000Z
@@ -415,7 +415,7 @@ ignore:
           uses tar only to list the files of the reference docs archive that
           the connect repository attaches to its GitHub releases, downloaded
           over HTTPS with a size cap. It never extracts to disk. tar 8 removes
-          the stream API that the current release calls, so the override stays
+          the stream API that the current release calls, so the version stays
           on 7. Remove these entries when a docs-extensions-and-macros release
           supports tar 8.
         expires: 2027-03-20T00:00:00.000Z
@@ -427,7 +427,7 @@ ignore:
           uses tar only to list the files of the reference docs archive that
           the connect repository attaches to its GitHub releases, downloaded
           over HTTPS with a size cap. It never extracts to disk. tar 8 removes
-          the stream API that the current release calls, so the override stays
+          the stream API that the current release calls, so the version stays
           on 7. Remove these entries when a docs-extensions-and-macros release
           supports tar 8.
         expires: 2027-03-20T00:00:00.000Z
@@ -439,7 +439,7 @@ ignore:
           uses tar only to list the files of the reference docs archive that
           the connect repository attaches to its GitHub releases, downloaded
           over HTTPS with a size cap. It never extracts to disk. tar 8 removes
-          the stream API that the current release calls, so the override stays
+          the stream API that the current release calls, so the version stays
           on 7. Remove these entries when a docs-extensions-and-macros release
           supports tar 8.
         expires: 2027-03-20T00:00:00.000Z
@@ -451,7 +451,7 @@ ignore:
           uses tar only to list the files of the reference docs archive that
           the connect repository attaches to its GitHub releases, downloaded
           over HTTPS with a size cap. It never extracts to disk. tar 8 removes
-          the stream API that the current release calls, so the override stays
+          the stream API that the current release calls, so the version stays
           on 7. Remove these entries when a docs-extensions-and-macros release
           supports tar 8.
         expires: 2027-03-20T00:00:00.000Z
@@ -463,7 +463,7 @@ ignore:
           uses tar only to list the files of the reference docs archive that
           the connect repository attaches to its GitHub releases, downloaded
           over HTTPS with a size cap. It never extracts to disk. tar 8 removes
-          the stream API that the current release calls, so the override stays
+          the stream API that the current release calls, so the version stays
           on 7. Remove these entries when a docs-extensions-and-macros release
           supports tar 8.
         expires: 2027-03-20T00:00:00.000Z
@@ -475,7 +475,7 @@ ignore:
           uses tar only to list the files of the reference docs archive that
           the connect repository attaches to its GitHub releases, downloaded
           over HTTPS with a size cap. It never extracts to disk. tar 8 removes
-          the stream API that the current release calls, so the override stays
+          the stream API that the current release calls, so the version stays
           on 7. Remove these entries when a docs-extensions-and-macros release
           supports tar 8.
         expires: 2027-03-20T00:00:00.000Z
@@ -487,7 +487,7 @@ ignore:
           uses tar only to list the files of the reference docs archive that
           the connect repository attaches to its GitHub releases, downloaded
           over HTTPS with a size cap. It never extracts to disk. tar 8 removes
-          the stream API that the current release calls, so the override stays
+          the stream API that the current release calls, so the version stays
           on 7. Remove these entries when a docs-extensions-and-macros release
           supports tar 8.
         expires: 2027-03-20T00:00:00.000Z
@@ -499,7 +499,7 @@ ignore:
           uses tar only to list the files of the reference docs archive that
           the connect repository attaches to its GitHub releases, downloaded
           over HTTPS with a size cap. It never extracts to disk. tar 8 removes
-          the stream API that the current release calls, so the override stays
+          the stream API that the current release calls, so the version stays
           on 7. Remove these entries when a docs-extensions-and-macros release
           supports tar 8.
         expires: 2027-03-20T00:00:00.000Z
@@ -511,7 +511,7 @@ ignore:
           uses tar only to list the files of the reference docs archive that
           the connect repository attaches to its GitHub releases, downloaded
           over HTTPS with a size cap. It never extracts to disk. tar 8 removes
-          the stream API that the current release calls, so the override stays
+          the stream API that the current release calls, so the version stays
           on 7. Remove these entries when a docs-extensions-and-macros release
           supports tar 8.
         expires: 2027-03-20T00:00:00.000Z
@@ -523,7 +523,7 @@ ignore:
           uses tar only to list the files of the reference docs archive that
           the connect repository attaches to its GitHub releases, downloaded
           over HTTPS with a size cap. It never extracts to disk. tar 8 removes
-          the stream API that the current release calls, so the override stays
+          the stream API that the current release calls, so the version stays
           on 7. Remove these entries when a docs-extensions-and-macros release
           supports tar 8.
         expires: 2027-03-20T00:00:00.000Z
@@ -535,7 +535,7 @@ ignore:
           uses tar only to list the files of the reference docs archive that
           the connect repository attaches to its GitHub releases, downloaded
           over HTTPS with a size cap. It never extracts to disk. tar 8 removes
-          the stream API that the current release calls, so the override stays
+          the stream API that the current release calls, so the version stays
           on 7. Remove these entries when a docs-extensions-and-macros release
           supports tar 8.
         expires: 2027-03-20T00:00:00.000Z
@@ -547,7 +547,7 @@ ignore:
           uses tar only to list the files of the reference docs archive that
           the connect repository attaches to its GitHub releases, downloaded
           over HTTPS with a size cap. It never extracts to disk. tar 8 removes
-          the stream API that the current release calls, so the override stays
+          the stream API that the current release calls, so the version stays
           on 7. Remove these entries when a docs-extensions-and-macros release
           supports tar 8.
         expires: 2027-03-20T00:00:00.000Z
@@ -559,7 +559,7 @@ ignore:
           uses tar only to list the files of the reference docs archive that
           the connect repository attaches to its GitHub releases, downloaded
           over HTTPS with a size cap. It never extracts to disk. tar 8 removes
-          the stream API that the current release calls, so the override stays
+          the stream API that the current release calls, so the version stays
           on 7. Remove these entries when a docs-extensions-and-macros release
           supports tar 8.
         expires: 2027-03-20T00:00:00.000Z
@@ -571,7 +571,7 @@ ignore:
           uses tar only to list the files of the reference docs archive that
           the connect repository attaches to its GitHub releases, downloaded
           over HTTPS with a size cap. It never extracts to disk. tar 8 removes
-          the stream API that the current release calls, so the override stays
+          the stream API that the current release calls, so the version stays
           on 7. Remove these entries when a docs-extensions-and-macros release
           supports tar 8.
         expires: 2027-03-20T00:00:00.000Z
@@ -583,7 +583,7 @@ ignore:
           uses tar only to list the files of the reference docs archive that
           the connect repository attaches to its GitHub releases, downloaded
           over HTTPS with a size cap. It never extracts to disk. tar 8 removes
-          the stream API that the current release calls, so the override stays
+          the stream API that the current release calls, so the version stays
           on 7. Remove these entries when a docs-extensions-and-macros release
           supports tar 8.
         expires: 2027-03-20T00:00:00.000Z
@@ -595,7 +595,7 @@ ignore:
           uses tar only to list the files of the reference docs archive that
           the connect repository attaches to its GitHub releases, downloaded
           over HTTPS with a size cap. It never extracts to disk. tar 8 removes
-          the stream API that the current release calls, so the override stays
+          the stream API that the current release calls, so the version stays
           on 7. Remove these entries when a docs-extensions-and-macros release
           supports tar 8.
         expires: 2027-03-20T00:00:00.000Z
@@ -607,7 +607,7 @@ ignore:
           uses tar only to list the files of the reference docs archive that
           the connect repository attaches to its GitHub releases, downloaded
           over HTTPS with a size cap. It never extracts to disk. tar 8 removes
-          the stream API that the current release calls, so the override stays
+          the stream API that the current release calls, so the version stays
           on 7. Remove these entries when a docs-extensions-and-macros release
           supports tar 8.
         expires: 2027-03-20T00:00:00.000Z
@@ -619,7 +619,7 @@ ignore:
           uses tar only to list the files of the reference docs archive that
           the connect repository attaches to its GitHub releases, downloaded
           over HTTPS with a size cap. It never extracts to disk. tar 8 removes
-          the stream API that the current release calls, so the override stays
+          the stream API that the current release calls, so the version stays
           on 7. Remove these entries when a docs-extensions-and-macros release
           supports tar 8.
         expires: 2027-03-20T00:00:00.000Z
@@ -631,7 +631,7 @@ ignore:
           uses tar only to list the files of the reference docs archive that
           the connect repository attaches to its GitHub releases, downloaded
           over HTTPS with a size cap. It never extracts to disk. tar 8 removes
-          the stream API that the current release calls, so the override stays
+          the stream API that the current release calls, so the version stays
           on 7. Remove these entries when a docs-extensions-and-macros release
           supports tar 8.
         expires: 2027-03-20T00:00:00.000Z
