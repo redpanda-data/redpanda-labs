@@ -6,7 +6,7 @@
       "steps": [
         {
           "action": "runShell",
-          "command": "npm install"
+          "command": "bun install"
         },
         {
           "action": "runShell",

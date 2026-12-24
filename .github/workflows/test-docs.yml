@@ -22,14 +22,22 @@ jobs:
         uses: dorny/paths-filter@v3
         with:
           filters: |
+            # A change to the test tooling runs every test.
+            tooling: &test-tooling
+              - 'setup-tests/**'
+              - 'bun.lock'
             data-transforms:
               - 'data-transforms/**'
+              - *test-tooling
             envoy-shadowing:
               - 'docker-compose/envoy-shadowing/**'
+              - *test-tooling
             redpanda-migrator:
               - 'docker-compose/redpanda-migrator-demo/**'
+              - *test-tooling
             confluent-schema-registry-shadowing:
               - 'docker-compose/confluent-schema-registry-shadowing/**'
+              - *test-tooling
   run-tests:
     needs: setup
     strategy:
@@ -59,8 +67,13 @@ jobs:
         with:
           node-version: '22'
   
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+
       - name: Install dependencies
-        run: npm install
+        run: bun install --frozen-lockfile
 
       - name: Increase AIO limit for envoy shadowing
         if: needs.setup.outputs.envoy-shadowing == 'true'
@@ -96,17 +109,17 @@ jobs:
         if: needs.setup.outputs.data-transforms == 'true'
         run: |
           # Run the tests for the data transforms
-          npm run test-transforms
+          bun run test-transforms
 
       - name: Test envoy shadowing
         if: needs.setup.outputs.envoy-shadowing == 'true'
-        run: npm run test-envoy-shadowing
+        run: bun run test-envoy-shadowing
       - name: Test redpanda migrator
         if: needs.setup.outputs.redpanda-migrator == 'true'
-        run: npm run test-migrator
+        run: bun run test-migrator
       - name: Test confluent schema registry shadowing
         if: needs.setup.outputs.confluent-schema-registry-shadowing == 'true'
-        run: npm run test-confluent-schema-registry-shadowing
+        run: bun run test-confluent-schema-registry-shadowing
 
       - name: Upload debug artifacts
         if: failure()

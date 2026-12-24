@@ -197,7 +197,7 @@ If you don't use the GitHub CLI, https://github.com/settings/personal-access-tok
 +
 [,bash]
 ----
-npm install && npm update
+bun install
 ----
 
 . Build the site.

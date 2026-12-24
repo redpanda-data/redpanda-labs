@@ -6,12 +6,12 @@
   "scripts": {
     "build": "antora --to-dir local-docs --fetch docs/local-antora-playbook.yml",
     "serve": "wds --node-resolve --open / --watch --root-dir local-docs --port 5002",
-    "start": "cross-env-shell LIVERELOAD=true npx gulp",
-    "test-transforms": "cd setup-tests && npx doc-detective runTests --input ../data-transforms/go -l debug",
-    "test-oidc": "cd setup-tests && npx doc-detective runTests --input ../docker-compose/oidc -l debug",
-    "test-envoy-shadowing": "cd setup-tests && npx doc-detective runTests --input ../docker-compose/envoy-shadowing -l debug",
-    "test-migrator": "cd setup-tests && npx doc-detective runTests --input ../docker-compose/redpanda-migrator-demo/README.adoc -l debug",
-    "test-confluent-schema-registry-shadowing": "cd setup-tests && npx doc-detective runTests --input ../docker-compose/confluent-schema-registry-shadowing/README.adoc -l debug"
+    "start": "cross-env-shell LIVERELOAD=true gulp",
+    "test-transforms": "cd setup-tests && doc-detective --no-auto-update --input ../data-transforms/go -l debug",
+    "test-oidc": "cd setup-tests && doc-detective --no-auto-update --input ../docker-compose/oidc -l debug",
+    "test-envoy-shadowing": "cd setup-tests && doc-detective --no-auto-update --input ../docker-compose/envoy-shadowing -l debug",
+    "test-migrator": "cd setup-tests && doc-detective --no-auto-update --input ../docker-compose/redpanda-migrator-demo/README.adoc -l debug",
+    "test-confluent-schema-registry-shadowing": "cd setup-tests && doc-detective --no-auto-update --input ../docker-compose/confluent-schema-registry-shadowing/README.adoc -l debug"
   },
   "dependencies": {
     "@antora/cli": "3.1.15",
@@ -21,20 +21,22 @@
     "@sntke/antora-mermaid-extension": "^0.0.6"
   },
   "devDependencies": {
-    "@octokit/core": "^6.1.2",
-    "@octokit/plugin-retry": "^7.1.1",
-    "@octokit/rest": "^21.0.1",
-    "@web/dev-server": "^0.2.1",
-    "cross-env": "^7.0.3",
-    "doc-detective": "^2.17.0",
-    "gulp": "^4.0.2",
+    "@web/dev-server": "^1.0.2",
+    "cross-env": "^10.1.0",
+    "doc-detective": "4.38.1",
+    "gulp": "^5.0.1",
     "gulp-connect": "^5.7.0",
-    "open": "^9.1.0",
-    "semver": "^7.6.3"
+    "open": "^11.0.4"
   },
   "overrides": {
-    "vinyl-fs": {
-      "glob-stream": "~7.0"
-    }
-  }
+    "gulp": "^5.0.1",
+    "isomorphic-git": "1.45.14",
+    "js-yaml": "^4.3.2",
+    "jsonpath-plus": "^11.3.0",
+    "node-html-parser": "^9.0.22",
+    "send": "^0.19.2",
+    "tar": "^7.5.24",
+    "@redpanda-data/docs-extensions-and-macros>glob": "^14.0.9"
+  },
+  "packageManager": "bun@1.5.0"
 }
