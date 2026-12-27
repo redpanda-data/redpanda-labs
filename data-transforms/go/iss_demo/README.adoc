@@ -159,7 +159,7 @@ rpk topic produce iss_json
 ```bash
 rpk topic consume iss_avro --num 1
 ```
-// (step {"action":"runShell", "command": "rpk topic consume iss_avro --num 1", "timeout": 10000, "output": "/u0000.u0000.u0000.u0000.u0001/"})
+// (step {"action":"runShell", "command": "rpk topic consume iss_avro --num 1 -f '%v{hex}'", "timeout": 10000, "output": "00000000013480b74082923cc0499d8026c2ae62c08eebd0dc0c"})
 +
 Example output:
 +

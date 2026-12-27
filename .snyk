@@ -324,8 +324,15 @@ ignore:
           No fixed release exists.
         expires: 2027-03-20T00:00:00.000Z
         created: 2026-12-24T00:00:00.000Z
-    - '@antora/site-generator > @antora/content-aggregator > picomatch': *picomatch
-    - '@antora/site-generator > @antora/ui-loader > picomatch': *picomatch
+    - '@antora/site-generator > @antora/content-aggregator > picomatch': &antora_picomatch
+        reason: >-
+          Build only. Antora uses it to pick branches and tags of our own
+          content repositories, by the patterns in the playbook, and static
+          files in our own UI bundle, by the patterns in that bundle. Nothing
+          from outside our repositories is matched. No fixed release exists.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-24T00:00:00.000Z
+    - '@antora/site-generator > @antora/ui-loader > picomatch': *antora_picomatch
     - '@redpanda-data/docs-extensions-and-macros > gulp > glob-watcher > chokidar > anymatch > picomatch': *picomatch
     - '@redpanda-data/docs-extensions-and-macros > gulp > glob-watcher > chokidar > readdirp > picomatch': *picomatch
     - '@redpanda-data/docs-extensions-and-macros > gulp > gulp-cli > liftoff > findup-sync > micromatch > picomatch': *picomatch
