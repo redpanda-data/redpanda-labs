@@ -6,7 +6,6 @@
   "scripts": {
     "build": "antora --to-dir local-docs --fetch docs/local-antora-playbook.yml",
     "serve": "wds --node-resolve --open / --watch --root-dir local-docs --port 5002",
-    "start": "cross-env-shell LIVERELOAD=true gulp",
     "test-transforms": "cd setup-tests && doc-detective --no-auto-update --exit-on-fail --input ../data-transforms/go -l debug",
     "test-oidc": "cd setup-tests && doc-detective --no-auto-update --exit-on-fail --input ../docker-compose/oidc -l debug",
     "test-envoy-shadowing": "cd setup-tests && doc-detective --no-auto-update --exit-on-fail --input ../docker-compose/envoy-shadowing -l debug",
@@ -22,11 +21,7 @@
   },
   "devDependencies": {
     "@web/dev-server": "^1.0.2",
-    "cross-env": "^10.1.0",
-    "doc-detective": "4.38.1",
-    "gulp": "^5.0.1",
-    "gulp-connect": "^5.7.0",
-    "open": "^11.0.4"
+    "doc-detective": "4.38.1"
   },
   "overrides": {
     "@antora/content-aggregator": {

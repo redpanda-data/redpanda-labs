@@ -22,7 +22,8 @@ ignore:
     - 'doc-detective > axios':
         reason: >-
           Test tooling only. doc-detective uses it for requests to URLs that
-          this repository's own test specs name. It is never part of the
+          this repository's own test specs name, for its own update check and
+          for a browser driver on this machine. It is never part of the
           published site. No fixed release exists.
         expires: 2027-03-20T00:00:00.000Z
         created: 2026-12-24T00:00:00.000Z
@@ -279,8 +280,7 @@ ignore:
     - '@web/dev-server > @web/dev-server-core > koa':
         reason: >-
           Local preview only. @web/dev-server serves the built site for the
-          serve script and is never deployed. No fixed release exists for this
-          major version.
+          serve script and is never deployed. No fixed release exists.
         expires: 2027-03-20T00:00:00.000Z
         created: 2026-12-24T00:00:00.000Z
   SNYK-JS-NODEFETCH-23982455:
@@ -331,9 +331,6 @@ ignore:
     - '@redpanda-data/docs-extensions-and-macros > gulp > gulp-cli > liftoff > findup-sync > micromatch > picomatch': *picomatch
     - '@web/dev-server > @web/dev-server-core > picomatch': *picomatch
     - '@web/dev-server > @web/dev-server-rollup > @rollup/plugin-node-resolve > @rollup/pluginutils > picomatch': *picomatch
-    - gulp > glob-watcher > chokidar > anymatch > picomatch: *picomatch
-    - gulp > glob-watcher > chokidar > readdirp > picomatch: *picomatch
-    - gulp > gulp-cli > liftoff > findup-sync > micromatch > picomatch: *picomatch
   SNYK-JS-TAR-23314539:
     - '@redpanda-data/docs-extensions-and-macros > tar':
         reason: >-
