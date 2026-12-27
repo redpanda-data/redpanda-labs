@@ -26,6 +26,9 @@ jobs:
             tooling: &test-tooling
               - 'setup-tests/**'
               - 'bun.lock'
+              - 'bunfig.toml'
+              - 'package.json'
+              - '.github/workflows/test-docs.yml'
             data-transforms:
               - 'data-transforms/**'
               - *test-tooling
@@ -137,4 +140,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: doc-detective-output
-          path: /home/runner/work/_temp/doc-detective-output.json
+          path: setup-tests/testResults-*.json

@@ -48,15 +48,18 @@
         },
         {
           "action": "runShell",
-          "command": "echo $REDPANDA_VERSION"
+          "command": "echo $REDPANDA_VERSION",
+          "output": "/^v?[0-9]+\\.[0-9]+/"
         },
         {
           "action": "runShell",
-          "command": "echo $REDPANDA_CONSOLE_VERSION"
+          "command": "echo $REDPANDA_CONSOLE_VERSION",
+          "output": "/^v?[0-9]+\\.[0-9]+/"
         },
         {
           "action": "runShell",
-          "command": "echo $REDPANDA_CONNECT_VERSION"
+          "command": "echo $REDPANDA_CONNECT_VERSION",
+          "output": "/^v?[0-9]+\\.[0-9]+/"
         }
       ]
     }
