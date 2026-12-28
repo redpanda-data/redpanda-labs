@@ -27,6 +27,29 @@ ignore:
           published site. No fixed release exists.
         expires: 2027-03-20T00:00:00.000Z
         created: 2026-12-24T00:00:00.000Z
+  SNYK-JS-CSSSELECT-24785834:
+    - '@redpanda-data/docs-extensions-and-macros > cheerio > cheerio-select > css-select':
+        reason: >-
+          Not used by the site build. docs-extensions-and-macros loads cheerio
+          only in its check-rendered-html command, which this repository does
+          not run. No fixed release exists.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-28T00:00:00.000Z
+    - '@redpanda-data/docs-extensions-and-macros > node-html-parser > css-select':
+        reason: >-
+          Build only. The search indexer in docs/local-antora-playbook.yml reads
+          the pages that the same local build just made from our own docs. No
+          fixed release exists.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-28T00:00:00.000Z
+  SNYK-JS-CSSSELECT-24789174:
+    - '@redpanda-data/docs-extensions-and-macros > node-html-parser > css-select':
+        reason: >-
+          Build only. The search indexer in docs/local-antora-playbook.yml reads
+          the pages that the same local build just made from our own docs. No
+          fixed release exists.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-28T00:00:00.000Z
   SNYK-JS-CSSWHAT-24019606:
     - '@redpanda-data/docs-extensions-and-macros > cheerio > cheerio-select > css-select > css-what':
         reason: >-
@@ -287,10 +310,17 @@ ignore:
     - '@redpanda-data/docs-extensions-and-macros > node-fetch':
         reason: >-
           Build-time only. docs-extensions-and-macros uses it to read public
-          Docker Hub tags from a fixed URL, with no credentials. No fixed
-          release exists.
+          Docker Hub tags, without credentials. No fixed release exists.
         expires: 2027-03-20T00:00:00.000Z
         created: 2026-12-24T00:00:00.000Z
+  SNYK-JS-NODEFETCH-24785707:
+    - '@redpanda-data/docs-extensions-and-macros > node-fetch':
+        reason: >-
+          Build-time only. docs-extensions-and-macros uses it to read public
+          Docker Hub tags, without credentials. At worst, a bad redirect from
+          Docker Hub would stop the build. The fix is merged but not released.
+        expires: 2027-03-20T00:00:00.000Z
+        created: 2026-12-28T00:00:00.000Z
   SNYK-JS-PARSE5-22742152:
     - '@redpanda-data/docs-extensions-and-macros > cheerio > parse5':
         reason: >-
@@ -344,11 +374,11 @@ ignore:
           Not reachable with untrusted archives. docs-extensions-and-macros uses
           tar to pack this site's own attachments and to read, in memory, the
           reference docs archive that the connect repository attaches to its
-          GitHub releases. That download uses HTTPS and has a size cap, links in
-          the archive are skipped, and nothing is written to disk. tar 8 removes
-          the Node stream API that the current release calls, so the version
-          stays on 7. Remove these entries when a docs-extensions-and-macros
-          release supports tar 8.
+          GitHub releases. That download uses HTTPS. The unpacked data is
+          limited to 512 MiB, links in the archive are skipped, and nothing is
+          written to disk. tar 8 removes the Node stream API that the current
+          release calls, so the version stays on 7. Remove these entries when a
+          docs-extensions-and-macros release supports tar 8.
         expires: 2027-03-20T00:00:00.000Z
         created: 2026-12-24T00:00:00.000Z
   SNYK-JS-TAR-23314541:
@@ -357,11 +387,11 @@ ignore:
           Not reachable with untrusted archives. docs-extensions-and-macros uses
           tar to pack this site's own attachments and to read, in memory, the
           reference docs archive that the connect repository attaches to its
-          GitHub releases. That download uses HTTPS and has a size cap, links in
-          the archive are skipped, and nothing is written to disk. tar 8 removes
-          the Node stream API that the current release calls, so the version
-          stays on 7. Remove these entries when a docs-extensions-and-macros
-          release supports tar 8.
+          GitHub releases. That download uses HTTPS. The unpacked data is
+          limited to 512 MiB, links in the archive are skipped, and nothing is
+          written to disk. tar 8 removes the Node stream API that the current
+          release calls, so the version stays on 7. Remove these entries when a
+          docs-extensions-and-macros release supports tar 8.
         expires: 2027-03-20T00:00:00.000Z
         created: 2026-12-24T00:00:00.000Z
   SNYK-JS-TAR-23314544:
@@ -370,11 +400,11 @@ ignore:
           Not reachable with untrusted archives. docs-extensions-and-macros uses
           tar to pack this site's own attachments and to read, in memory, the
           reference docs archive that the connect repository attaches to its
-          GitHub releases. That download uses HTTPS and has a size cap, links in
-          the archive are skipped, and nothing is written to disk. tar 8 removes
-          the Node stream API that the current release calls, so the version
-          stays on 7. Remove these entries when a docs-extensions-and-macros
-          release supports tar 8.
+          GitHub releases. That download uses HTTPS. The unpacked data is
+          limited to 512 MiB, links in the archive are skipped, and nothing is
+          written to disk. tar 8 removes the Node stream API that the current
+          release calls, so the version stays on 7. Remove these entries when a
+          docs-extensions-and-macros release supports tar 8.
         expires: 2027-03-20T00:00:00.000Z
         created: 2026-12-24T00:00:00.000Z
   SNYK-JS-TAR-23314548:
@@ -383,11 +413,11 @@ ignore:
           Not reachable with untrusted archives. docs-extensions-and-macros uses
           tar to pack this site's own attachments and to read, in memory, the
           reference docs archive that the connect repository attaches to its
-          GitHub releases. That download uses HTTPS and has a size cap, links in
-          the archive are skipped, and nothing is written to disk. tar 8 removes
-          the Node stream API that the current release calls, so the version
-          stays on 7. Remove these entries when a docs-extensions-and-macros
-          release supports tar 8.
+          GitHub releases. That download uses HTTPS. The unpacked data is
+          limited to 512 MiB, links in the archive are skipped, and nothing is
+          written to disk. tar 8 removes the Node stream API that the current
+          release calls, so the version stays on 7. Remove these entries when a
+          docs-extensions-and-macros release supports tar 8.
         expires: 2027-03-20T00:00:00.000Z
         created: 2026-12-24T00:00:00.000Z
   SNYK-JS-TAR-23314552:
@@ -396,11 +426,11 @@ ignore:
           Not reachable with untrusted archives. docs-extensions-and-macros uses
           tar to pack this site's own attachments and to read, in memory, the
           reference docs archive that the connect repository attaches to its
-          GitHub releases. That download uses HTTPS and has a size cap, links in
-          the archive are skipped, and nothing is written to disk. tar 8 removes
-          the Node stream API that the current release calls, so the version
-          stays on 7. Remove these entries when a docs-extensions-and-macros
-          release supports tar 8.
+          GitHub releases. That download uses HTTPS. The unpacked data is
+          limited to 512 MiB, links in the archive are skipped, and nothing is
+          written to disk. tar 8 removes the Node stream API that the current
+          release calls, so the version stays on 7. Remove these entries when a
+          docs-extensions-and-macros release supports tar 8.
         expires: 2027-03-20T00:00:00.000Z
         created: 2026-12-24T00:00:00.000Z
   SNYK-JS-TAR-23314556:
@@ -409,11 +439,11 @@ ignore:
           Not reachable with untrusted archives. docs-extensions-and-macros uses
           tar to pack this site's own attachments and to read, in memory, the
           reference docs archive that the connect repository attaches to its
-          GitHub releases. That download uses HTTPS and has a size cap, links in
-          the archive are skipped, and nothing is written to disk. tar 8 removes
-          the Node stream API that the current release calls, so the version
-          stays on 7. Remove these entries when a docs-extensions-and-macros
-          release supports tar 8.
+          GitHub releases. That download uses HTTPS. The unpacked data is
+          limited to 512 MiB, links in the archive are skipped, and nothing is
+          written to disk. tar 8 removes the Node stream API that the current
+          release calls, so the version stays on 7. Remove these entries when a
+          docs-extensions-and-macros release supports tar 8.
         expires: 2027-03-20T00:00:00.000Z
         created: 2026-12-24T00:00:00.000Z
   SNYK-JS-TAR-23314559:
@@ -422,11 +452,11 @@ ignore:
           Not reachable with untrusted archives. docs-extensions-and-macros uses
           tar to pack this site's own attachments and to read, in memory, the
           reference docs archive that the connect repository attaches to its
-          GitHub releases. That download uses HTTPS and has a size cap, links in
-          the archive are skipped, and nothing is written to disk. tar 8 removes
-          the Node stream API that the current release calls, so the version
-          stays on 7. Remove these entries when a docs-extensions-and-macros
-          release supports tar 8.
+          GitHub releases. That download uses HTTPS. The unpacked data is
+          limited to 512 MiB, links in the archive are skipped, and nothing is
+          written to disk. tar 8 removes the Node stream API that the current
+          release calls, so the version stays on 7. Remove these entries when a
+          docs-extensions-and-macros release supports tar 8.
         expires: 2027-03-20T00:00:00.000Z
         created: 2026-12-24T00:00:00.000Z
   SNYK-JS-TAR-23314562:
@@ -435,11 +465,11 @@ ignore:
           Not reachable with untrusted archives. docs-extensions-and-macros uses
           tar to pack this site's own attachments and to read, in memory, the
           reference docs archive that the connect repository attaches to its
-          GitHub releases. That download uses HTTPS and has a size cap, links in
-          the archive are skipped, and nothing is written to disk. tar 8 removes
-          the Node stream API that the current release calls, so the version
-          stays on 7. Remove these entries when a docs-extensions-and-macros
-          release supports tar 8.
+          GitHub releases. That download uses HTTPS. The unpacked data is
+          limited to 512 MiB, links in the archive are skipped, and nothing is
+          written to disk. tar 8 removes the Node stream API that the current
+          release calls, so the version stays on 7. Remove these entries when a
+          docs-extensions-and-macros release supports tar 8.
         expires: 2027-03-20T00:00:00.000Z
         created: 2026-12-24T00:00:00.000Z
   SNYK-JS-TAR-23314566:
@@ -448,11 +478,11 @@ ignore:
           Not reachable with untrusted archives. docs-extensions-and-macros uses
           tar to pack this site's own attachments and to read, in memory, the
           reference docs archive that the connect repository attaches to its
-          GitHub releases. That download uses HTTPS and has a size cap, links in
-          the archive are skipped, and nothing is written to disk. tar 8 removes
-          the Node stream API that the current release calls, so the version
-          stays on 7. Remove these entries when a docs-extensions-and-macros
-          release supports tar 8.
+          GitHub releases. That download uses HTTPS. The unpacked data is
+          limited to 512 MiB, links in the archive are skipped, and nothing is
+          written to disk. tar 8 removes the Node stream API that the current
+          release calls, so the version stays on 7. Remove these entries when a
+          docs-extensions-and-macros release supports tar 8.
         expires: 2027-03-20T00:00:00.000Z
         created: 2026-12-24T00:00:00.000Z
   SNYK-JS-TAR-23314568:
@@ -461,11 +491,11 @@ ignore:
           Not reachable with untrusted archives. docs-extensions-and-macros uses
           tar to pack this site's own attachments and to read, in memory, the
           reference docs archive that the connect repository attaches to its
-          GitHub releases. That download uses HTTPS and has a size cap, links in
-          the archive are skipped, and nothing is written to disk. tar 8 removes
-          the Node stream API that the current release calls, so the version
-          stays on 7. Remove these entries when a docs-extensions-and-macros
-          release supports tar 8.
+          GitHub releases. That download uses HTTPS. The unpacked data is
+          limited to 512 MiB, links in the archive are skipped, and nothing is
+          written to disk. tar 8 removes the Node stream API that the current
+          release calls, so the version stays on 7. Remove these entries when a
+          docs-extensions-and-macros release supports tar 8.
         expires: 2027-03-20T00:00:00.000Z
         created: 2026-12-24T00:00:00.000Z
   SNYK-JS-TAR-23314571:
@@ -474,11 +504,11 @@ ignore:
           Not reachable with untrusted archives. docs-extensions-and-macros uses
           tar to pack this site's own attachments and to read, in memory, the
           reference docs archive that the connect repository attaches to its
-          GitHub releases. That download uses HTTPS and has a size cap, links in
-          the archive are skipped, and nothing is written to disk. tar 8 removes
-          the Node stream API that the current release calls, so the version
-          stays on 7. Remove these entries when a docs-extensions-and-macros
-          release supports tar 8.
+          GitHub releases. That download uses HTTPS. The unpacked data is
+          limited to 512 MiB, links in the archive are skipped, and nothing is
+          written to disk. tar 8 removes the Node stream API that the current
+          release calls, so the version stays on 7. Remove these entries when a
+          docs-extensions-and-macros release supports tar 8.
         expires: 2027-03-20T00:00:00.000Z
         created: 2026-12-24T00:00:00.000Z
   SNYK-JS-TAR-23314575:
@@ -487,11 +517,11 @@ ignore:
           Not reachable with untrusted archives. docs-extensions-and-macros uses
           tar to pack this site's own attachments and to read, in memory, the
           reference docs archive that the connect repository attaches to its
-          GitHub releases. That download uses HTTPS and has a size cap, links in
-          the archive are skipped, and nothing is written to disk. tar 8 removes
-          the Node stream API that the current release calls, so the version
-          stays on 7. Remove these entries when a docs-extensions-and-macros
-          release supports tar 8.
+          GitHub releases. That download uses HTTPS. The unpacked data is
+          limited to 512 MiB, links in the archive are skipped, and nothing is
+          written to disk. tar 8 removes the Node stream API that the current
+          release calls, so the version stays on 7. Remove these entries when a
+          docs-extensions-and-macros release supports tar 8.
         expires: 2027-03-20T00:00:00.000Z
         created: 2026-12-24T00:00:00.000Z
   SNYK-JS-TAR-23314577:
@@ -500,11 +530,11 @@ ignore:
           Not reachable with untrusted archives. docs-extensions-and-macros uses
           tar to pack this site's own attachments and to read, in memory, the
           reference docs archive that the connect repository attaches to its
-          GitHub releases. That download uses HTTPS and has a size cap, links in
-          the archive are skipped, and nothing is written to disk. tar 8 removes
-          the Node stream API that the current release calls, so the version
-          stays on 7. Remove these entries when a docs-extensions-and-macros
-          release supports tar 8.
+          GitHub releases. That download uses HTTPS. The unpacked data is
+          limited to 512 MiB, links in the archive are skipped, and nothing is
+          written to disk. tar 8 removes the Node stream API that the current
+          release calls, so the version stays on 7. Remove these entries when a
+          docs-extensions-and-macros release supports tar 8.
         expires: 2027-03-20T00:00:00.000Z
         created: 2026-12-24T00:00:00.000Z
   SNYK-JS-TAR-23314581:
@@ -513,11 +543,11 @@ ignore:
           Not reachable with untrusted archives. docs-extensions-and-macros uses
           tar to pack this site's own attachments and to read, in memory, the
           reference docs archive that the connect repository attaches to its
-          GitHub releases. That download uses HTTPS and has a size cap, links in
-          the archive are skipped, and nothing is written to disk. tar 8 removes
-          the Node stream API that the current release calls, so the version
-          stays on 7. Remove these entries when a docs-extensions-and-macros
-          release supports tar 8.
+          GitHub releases. That download uses HTTPS. The unpacked data is
+          limited to 512 MiB, links in the archive are skipped, and nothing is
+          written to disk. tar 8 removes the Node stream API that the current
+          release calls, so the version stays on 7. Remove these entries when a
+          docs-extensions-and-macros release supports tar 8.
         expires: 2027-03-20T00:00:00.000Z
         created: 2026-12-24T00:00:00.000Z
   SNYK-JS-TAR-23314582:
@@ -526,11 +556,11 @@ ignore:
           Not reachable with untrusted archives. docs-extensions-and-macros uses
           tar to pack this site's own attachments and to read, in memory, the
           reference docs archive that the connect repository attaches to its
-          GitHub releases. That download uses HTTPS and has a size cap, links in
-          the archive are skipped, and nothing is written to disk. tar 8 removes
-          the Node stream API that the current release calls, so the version
-          stays on 7. Remove these entries when a docs-extensions-and-macros
-          release supports tar 8.
+          GitHub releases. That download uses HTTPS. The unpacked data is
+          limited to 512 MiB, links in the archive are skipped, and nothing is
+          written to disk. tar 8 removes the Node stream API that the current
+          release calls, so the version stays on 7. Remove these entries when a
+          docs-extensions-and-macros release supports tar 8.
         expires: 2027-03-20T00:00:00.000Z
         created: 2026-12-24T00:00:00.000Z
   SNYK-JS-TAR-23314585:
@@ -539,11 +569,11 @@ ignore:
           Not reachable with untrusted archives. docs-extensions-and-macros uses
           tar to pack this site's own attachments and to read, in memory, the
           reference docs archive that the connect repository attaches to its
-          GitHub releases. That download uses HTTPS and has a size cap, links in
-          the archive are skipped, and nothing is written to disk. tar 8 removes
-          the Node stream API that the current release calls, so the version
-          stays on 7. Remove these entries when a docs-extensions-and-macros
-          release supports tar 8.
+          GitHub releases. That download uses HTTPS. The unpacked data is
+          limited to 512 MiB, links in the archive are skipped, and nothing is
+          written to disk. tar 8 removes the Node stream API that the current
+          release calls, so the version stays on 7. Remove these entries when a
+          docs-extensions-and-macros release supports tar 8.
         expires: 2027-03-20T00:00:00.000Z
         created: 2026-12-24T00:00:00.000Z
   SNYK-JS-TAR-23314589:
@@ -552,11 +582,11 @@ ignore:
           Not reachable with untrusted archives. docs-extensions-and-macros uses
           tar to pack this site's own attachments and to read, in memory, the
           reference docs archive that the connect repository attaches to its
-          GitHub releases. That download uses HTTPS and has a size cap, links in
-          the archive are skipped, and nothing is written to disk. tar 8 removes
-          the Node stream API that the current release calls, so the version
-          stays on 7. Remove these entries when a docs-extensions-and-macros
-          release supports tar 8.
+          GitHub releases. That download uses HTTPS. The unpacked data is
+          limited to 512 MiB, links in the archive are skipped, and nothing is
+          written to disk. tar 8 removes the Node stream API that the current
+          release calls, so the version stays on 7. Remove these entries when a
+          docs-extensions-and-macros release supports tar 8.
         expires: 2027-03-20T00:00:00.000Z
         created: 2026-12-24T00:00:00.000Z
   SNYK-JS-TAR-23314592:
@@ -565,11 +595,11 @@ ignore:
           Not reachable with untrusted archives. docs-extensions-and-macros uses
           tar to pack this site's own attachments and to read, in memory, the
           reference docs archive that the connect repository attaches to its
-          GitHub releases. That download uses HTTPS and has a size cap, links in
-          the archive are skipped, and nothing is written to disk. tar 8 removes
-          the Node stream API that the current release calls, so the version
-          stays on 7. Remove these entries when a docs-extensions-and-macros
-          release supports tar 8.
+          GitHub releases. That download uses HTTPS. The unpacked data is
+          limited to 512 MiB, links in the archive are skipped, and nothing is
+          written to disk. tar 8 removes the Node stream API that the current
+          release calls, so the version stays on 7. Remove these entries when a
+          docs-extensions-and-macros release supports tar 8.
         expires: 2027-03-20T00:00:00.000Z
         created: 2026-12-24T00:00:00.000Z
   SNYK-JS-TAR-23314595:
@@ -578,11 +608,11 @@ ignore:
           Not reachable with untrusted archives. docs-extensions-and-macros uses
           tar to pack this site's own attachments and to read, in memory, the
           reference docs archive that the connect repository attaches to its
-          GitHub releases. That download uses HTTPS and has a size cap, links in
-          the archive are skipped, and nothing is written to disk. tar 8 removes
-          the Node stream API that the current release calls, so the version
-          stays on 7. Remove these entries when a docs-extensions-and-macros
-          release supports tar 8.
+          GitHub releases. That download uses HTTPS. The unpacked data is
+          limited to 512 MiB, links in the archive are skipped, and nothing is
+          written to disk. tar 8 removes the Node stream API that the current
+          release calls, so the version stays on 7. Remove these entries when a
+          docs-extensions-and-macros release supports tar 8.
         expires: 2027-03-20T00:00:00.000Z
         created: 2026-12-24T00:00:00.000Z
   SNYK-JS-TAR-23314599:
@@ -591,11 +621,11 @@ ignore:
           Not reachable with untrusted archives. docs-extensions-and-macros uses
           tar to pack this site's own attachments and to read, in memory, the
           reference docs archive that the connect repository attaches to its
-          GitHub releases. That download uses HTTPS and has a size cap, links in
-          the archive are skipped, and nothing is written to disk. tar 8 removes
-          the Node stream API that the current release calls, so the version
-          stays on 7. Remove these entries when a docs-extensions-and-macros
-          release supports tar 8.
+          GitHub releases. That download uses HTTPS. The unpacked data is
+          limited to 512 MiB, links in the archive are skipped, and nothing is
+          written to disk. tar 8 removes the Node stream API that the current
+          release calls, so the version stays on 7. Remove these entries when a
+          docs-extensions-and-macros release supports tar 8.
         expires: 2027-03-20T00:00:00.000Z
         created: 2026-12-24T00:00:00.000Z
   SNYK-JS-TAR-23314602:
@@ -604,11 +634,11 @@ ignore:
           Not reachable with untrusted archives. docs-extensions-and-macros uses
           tar to pack this site's own attachments and to read, in memory, the
           reference docs archive that the connect repository attaches to its
-          GitHub releases. That download uses HTTPS and has a size cap, links in
-          the archive are skipped, and nothing is written to disk. tar 8 removes
-          the Node stream API that the current release calls, so the version
-          stays on 7. Remove these entries when a docs-extensions-and-macros
-          release supports tar 8.
+          GitHub releases. That download uses HTTPS. The unpacked data is
+          limited to 512 MiB, links in the archive are skipped, and nothing is
+          written to disk. tar 8 removes the Node stream API that the current
+          release calls, so the version stays on 7. Remove these entries when a
+          docs-extensions-and-macros release supports tar 8.
         expires: 2027-03-20T00:00:00.000Z
         created: 2026-12-24T00:00:00.000Z
   SNYK-JS-TAR-23314605:
@@ -617,11 +647,11 @@ ignore:
           Not reachable with untrusted archives. docs-extensions-and-macros uses
           tar to pack this site's own attachments and to read, in memory, the
           reference docs archive that the connect repository attaches to its
-          GitHub releases. That download uses HTTPS and has a size cap, links in
-          the archive are skipped, and nothing is written to disk. tar 8 removes
-          the Node stream API that the current release calls, so the version
-          stays on 7. Remove these entries when a docs-extensions-and-macros
-          release supports tar 8.
+          GitHub releases. That download uses HTTPS. The unpacked data is
+          limited to 512 MiB, links in the archive are skipped, and nothing is
+          written to disk. tar 8 removes the Node stream API that the current
+          release calls, so the version stays on 7. Remove these entries when a
+          docs-extensions-and-macros release supports tar 8.
         expires: 2027-03-20T00:00:00.000Z
         created: 2026-12-24T00:00:00.000Z
   SNYK-JS-TAR-23314608:
@@ -630,11 +660,11 @@ ignore:
           Not reachable with untrusted archives. docs-extensions-and-macros uses
           tar to pack this site's own attachments and to read, in memory, the
           reference docs archive that the connect repository attaches to its
-          GitHub releases. That download uses HTTPS and has a size cap, links in
-          the archive are skipped, and nothing is written to disk. tar 8 removes
-          the Node stream API that the current release calls, so the version
-          stays on 7. Remove these entries when a docs-extensions-and-macros
-          release supports tar 8.
+          GitHub releases. That download uses HTTPS. The unpacked data is
+          limited to 512 MiB, links in the archive are skipped, and nothing is
+          written to disk. tar 8 removes the Node stream API that the current
+          release calls, so the version stays on 7. Remove these entries when a
+          docs-extensions-and-macros release supports tar 8.
         expires: 2027-03-20T00:00:00.000Z
         created: 2026-12-24T00:00:00.000Z
   SNYK-JS-TAR-23314611:
@@ -643,11 +673,11 @@ ignore:
           Not reachable with untrusted archives. docs-extensions-and-macros uses
           tar to pack this site's own attachments and to read, in memory, the
           reference docs archive that the connect repository attaches to its
-          GitHub releases. That download uses HTTPS and has a size cap, links in
-          the archive are skipped, and nothing is written to disk. tar 8 removes
-          the Node stream API that the current release calls, so the version
-          stays on 7. Remove these entries when a docs-extensions-and-macros
-          release supports tar 8.
+          GitHub releases. That download uses HTTPS. The unpacked data is
+          limited to 512 MiB, links in the archive are skipped, and nothing is
+          written to disk. tar 8 removes the Node stream API that the current
+          release calls, so the version stays on 7. Remove these entries when a
+          docs-extensions-and-macros release supports tar 8.
         expires: 2027-03-20T00:00:00.000Z
         created: 2026-12-24T00:00:00.000Z
   SNYK-JS-TAR-23314614:
@@ -656,11 +686,11 @@ ignore:
           Not reachable with untrusted archives. docs-extensions-and-macros uses
           tar to pack this site's own attachments and to read, in memory, the
           reference docs archive that the connect repository attaches to its
-          GitHub releases. That download uses HTTPS and has a size cap, links in
-          the archive are skipped, and nothing is written to disk. tar 8 removes
-          the Node stream API that the current release calls, so the version
-          stays on 7. Remove these entries when a docs-extensions-and-macros
-          release supports tar 8.
+          GitHub releases. That download uses HTTPS. The unpacked data is
+          limited to 512 MiB, links in the archive are skipped, and nothing is
+          written to disk. tar 8 removes the Node stream API that the current
+          release calls, so the version stays on 7. Remove these entries when a
+          docs-extensions-and-macros release supports tar 8.
         expires: 2027-03-20T00:00:00.000Z
         created: 2026-12-24T00:00:00.000Z
   SNYK-JS-TAR-23314617:
@@ -669,11 +699,11 @@ ignore:
           Not reachable with untrusted archives. docs-extensions-and-macros uses
           tar to pack this site's own attachments and to read, in memory, the
           reference docs archive that the connect repository attaches to its
-          GitHub releases. That download uses HTTPS and has a size cap, links in
-          the archive are skipped, and nothing is written to disk. tar 8 removes
-          the Node stream API that the current release calls, so the version
-          stays on 7. Remove these entries when a docs-extensions-and-macros
-          release supports tar 8.
+          GitHub releases. That download uses HTTPS. The unpacked data is
+          limited to 512 MiB, links in the archive are skipped, and nothing is
+          written to disk. tar 8 removes the Node stream API that the current
+          release calls, so the version stays on 7. Remove these entries when a
+          docs-extensions-and-macros release supports tar 8.
         expires: 2027-03-20T00:00:00.000Z
         created: 2026-12-24T00:00:00.000Z
   SNYK-JS-XML2JS-23400633:
