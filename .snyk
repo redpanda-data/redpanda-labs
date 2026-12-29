@@ -320,7 +320,7 @@ ignore:
         reason: >-
           Build-time only. docs-extensions-and-macros uses it to read public
           Docker Hub tags, without credentials. At worst, a bad redirect from
-          Docker Hub would stop the build. The fix is merged but not released.
+          Docker Hub would stop the build. No fixed release exists.
         expires: 2027-03-20T00:00:00.000Z
         created: 2026-12-28T00:00:00.000Z
   SNYK-JS-PARSE5-22742152:
