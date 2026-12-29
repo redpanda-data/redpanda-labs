@@ -6,17 +6,19 @@ ignore:
     - 'doc-detective > adm-zip':
         reason: >-
           Test tooling only. doc-detective uses it in its Heretto integration
-          and its agent installer, and this repository uses neither. No fixed
-          release exists.
-        expires: 2027-03-20T00:00:00.000Z
+          and its agent installer, and this repository uses neither. Version
+          0.6.2 fixes it, but was published on 28 December 2026, so our 72-hour
+          rule for new packages still blocks it.
+        expires: 2027-01-08T00:00:00.000Z
         created: 2026-12-24T00:00:00.000Z
   SNYK-JS-ADMZIP-23787353:
     - 'doc-detective > adm-zip':
         reason: >-
           Test tooling only. doc-detective uses it in its Heretto integration
-          and its agent installer, and this repository uses neither. No fixed
-          release exists.
-        expires: 2027-03-20T00:00:00.000Z
+          and its agent installer, and this repository uses neither. Version
+          0.6.2 fixes it, but was published on 28 December 2026, so our 72-hour
+          rule for new packages still blocks it.
+        expires: 2027-01-08T00:00:00.000Z
         created: 2026-12-24T00:00:00.000Z
   SNYK-JS-AXIOS-24427179:
     - 'doc-detective > axios':
@@ -709,9 +711,9 @@ ignore:
   SNYK-JS-XML2JS-23400633:
     - '@redpanda-data/docs-extensions-and-macros > xml2js':
         reason: >-
-          Build-time only. docs-extensions-and-macros rewrites the sitemap
-          that Antora generates from this site's own page URLs and does not
-          use the cdata option. No fixed release exists.
+          Not used here. docs-extensions-and-macros loads xml2js only in its
+          two sitemap extensions, and this repository's playbook does not
+          enable them. No fixed release exists.
         expires: 2027-03-20T00:00:00.000Z
         created: 2026-12-24T00:00:00.000Z
 patch: {}
