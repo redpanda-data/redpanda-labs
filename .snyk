@@ -5,20 +5,20 @@ ignore:
   SNYK-JS-ADMZIP-21707815:
     - 'doc-detective > adm-zip':
         reason: >-
-          Test tooling only. doc-detective uses it in its Heretto integration
-          and its agent installer, and this repository uses neither. Version
-          0.6.2 fixes it, but was published on 28 December 2026, so our 72-hour
-          rule for new packages still blocks it.
-        expires: 2027-01-08T00:00:00.000Z
+          Already fixed. Version 0.6.2 has the fix and this repository uses 0.6.3,
+          but Snyk still lists every version. Test tooling only: doc-detective
+          uses it in its Heretto integration and its agent installer, and this
+          repository uses neither. Remove this entry when Snyk lists the fix.
+        expires: 2027-03-20T00:00:00.000Z
         created: 2026-12-24T00:00:00.000Z
   SNYK-JS-ADMZIP-23787353:
     - 'doc-detective > adm-zip':
         reason: >-
-          Test tooling only. doc-detective uses it in its Heretto integration
-          and its agent installer, and this repository uses neither. Version
-          0.6.2 fixes it, but was published on 28 December 2026, so our 72-hour
-          rule for new packages still blocks it.
-        expires: 2027-01-08T00:00:00.000Z
+          Already fixed. Version 0.6.2 has the fix and this repository uses 0.6.3,
+          but Snyk still lists every version. Test tooling only: doc-detective
+          uses it in its Heretto integration and its agent installer, and this
+          repository uses neither. Remove this entry when Snyk lists the fix.
+        expires: 2027-03-20T00:00:00.000Z
         created: 2026-12-24T00:00:00.000Z
   SNYK-JS-AXIOS-24427179:
     - 'doc-detective > axios':
@@ -371,7 +371,7 @@ ignore:
     - '@web/dev-server > @web/dev-server-core > picomatch': *picomatch
     - '@web/dev-server > @web/dev-server-rollup > @rollup/plugin-node-resolve > @rollup/pluginutils > picomatch': *picomatch
   SNYK-JS-TAR-23314539:
-    - '@redpanda-data/docs-extensions-and-macros > tar':
+    - '@redpanda-data/docs-extensions-and-macros > tar': &tar
         reason: >-
           Not reachable with untrusted archives. docs-extensions-and-macros uses
           tar to pack this site's own attachments and to read, in memory, the
@@ -708,6 +708,28 @@ ignore:
           docs-extensions-and-macros release supports tar 8.
         expires: 2027-03-20T00:00:00.000Z
         created: 2026-12-24T00:00:00.000Z
+  SNYK-JS-TAR-24922301:
+    - '@redpanda-data/docs-extensions-and-macros > tar': *tar
+  SNYK-JS-TAR-24922305:
+    - '@redpanda-data/docs-extensions-and-macros > tar': *tar
+  SNYK-JS-TAR-24922307:
+    - '@redpanda-data/docs-extensions-and-macros > tar': *tar
+  SNYK-JS-TAR-24922310:
+    - '@redpanda-data/docs-extensions-and-macros > tar': *tar
+  SNYK-JS-TAR-24922313:
+    - '@redpanda-data/docs-extensions-and-macros > tar': *tar
+  SNYK-JS-TAR-24922316:
+    - '@redpanda-data/docs-extensions-and-macros > tar': *tar
+  SNYK-JS-TAR-24922320:
+    - '@redpanda-data/docs-extensions-and-macros > tar': *tar
+  SNYK-JS-TAR-24922323:
+    - '@redpanda-data/docs-extensions-and-macros > tar': *tar
+  SNYK-JS-TAR-24922327:
+    - '@redpanda-data/docs-extensions-and-macros > tar': *tar
+  SNYK-JS-TAR-24922330:
+    - '@redpanda-data/docs-extensions-and-macros > tar': *tar
+  SNYK-JS-TAR-24922332:
+    - '@redpanda-data/docs-extensions-and-macros > tar': *tar
   SNYK-JS-XML2JS-23400633:
     - '@redpanda-data/docs-extensions-and-macros > xml2js':
         reason: >-

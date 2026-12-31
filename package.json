@@ -34,7 +34,7 @@
       "js-yaml": "^4.3.2"
     },
     "@redpanda-data/docs-extensions-and-macros": {
-      "glob": "^14.0.9"
+      "glob": "^15.0.17"
     },
     "gulp": "^5.0.1",
     "gulp-connect": {
