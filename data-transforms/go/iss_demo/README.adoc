@@ -137,7 +137,7 @@ Now, you can test that the data can be converted from JSON to Avro.
 ```bash
 curl http://api.open-notify.org/iss-now.json
 ```
-// (step {"action":"checkLink", "url": "http://api.open-notify.org/iss-now.json"})
+// (step {"action":"runShell", "command": "curl -sSf --retry 6 --retry-all-errors --max-time 10 --retry-max-time 60 http://api.open-notify.org/iss-now.json", "timeout": 90000, "output": "/iss_position/"})
 +
 Example output:
 +
@@ -150,7 +150,7 @@ Example output:
 ```bash
 rpk topic produce iss_json
 ```
-// (step {"action":"runShell", "command": "echo '{\"message\": \"success\", \"timestamp\": 1707743943, \"iss_position\": {\"latitude\": \"-28.5723\", \"longitude\": \"-149.4612\"}}' | rpk topic produce iss_avro", "workingDirectory": "../data-transforms/go/iss_demo"})
+// (step {"action":"runShell", "command": "echo '{\"message\": \"success\", \"timestamp\": 1707743943, \"iss_position\": {\"latitude\": \"-28.5723\", \"longitude\": \"-149.4612\"}}' | rpk topic produce iss_json", "workingDirectory": "../data-transforms/go/iss_demo"})
 
 . Paste the output of the cURL command into the prompt and press kbd:[Ctrl + C] to exit the prompt.
 
@@ -159,7 +159,7 @@ rpk topic produce iss_json
 ```bash
 rpk topic consume iss_avro --num 1
 ```
-// (step {"action":"runShell", "command": "rpk topic consume iss_avro --num 1", "timeout": 10000})
+// (step {"action":"runShell", "command": "rpk topic consume iss_avro --num 1 -f '%v{hex}'", "timeout": 10000, "output": "00000000013480b74082923cc0499d8026c2ae62c08eebd0dc0c"})
 +
 Example output:
 +

@@ -139,7 +139,7 @@ Hello, please contact us at help@example.edu.
 ```bash
 rpk topic consume sink --num 2
 ```
-// (step {"action":"runShell", "command": "rpk topic consume sink --num 2", "output": "/help@example\\.(com|edu)/", "timeout": 10000})
+// (step {"action":"runShell", "command": "rpk topic consume sink --num 2", "output": "/help@example\\.com|help@example\\.edu/", "timeout": 10000})
 +
 [json, role="no-copy"]
 ----

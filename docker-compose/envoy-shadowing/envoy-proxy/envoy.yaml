@@ -53,6 +53,8 @@ static_resources:
     health_checks:
     - timeout: 2s
       interval: 3s
+      # Without this, Envoy waits 60s to check again when a cluster is not up yet at start.
+      no_traffic_interval: 3s
       unhealthy_threshold: 3
       healthy_threshold: 2
       http_health_check:

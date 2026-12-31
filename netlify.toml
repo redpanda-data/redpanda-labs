@@ -1,0 +1,6 @@
+[build.environment]
+BUN_VERSION = "1.5.0"
+
+[build]
+# Replaces the build command in the Netlify site settings, which uses npm.
+command = "bun run build"

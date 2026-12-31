@@ -1,0 +1,6 @@
+[install]
+minimumReleaseAge = 259200
+minimumReleaseAgeExcludes = ["@redpanda-data/docs-extensions-and-macros"]
+
+[install.lockfile]
+print = "yarn"
